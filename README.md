@@ -130,7 +130,7 @@ node tools/check-live.mjs https://최종주소/catalog.json --expect output
 - **올릴 때는 `output/` 전체를 함께** 올립니다. 목록(`catalog.json`)과 파일을 따로 바꿔 올리면 지문이 맞지 않습니다.
 - **새 기능 악보를 옛 앱에도 내놓을 때**: 같은 곡을 옛 앱이 여는 판(`곡-compat.json`)으로 한 벌 더 두고 `release.json`의 그 악보에 `"compatFile": "곡-compat.json"`을 적습니다. 옛 앱은 이 하위 호환판을, 새 앱은 새 기능판을 받습니다. 규칙은 [docs/release-json.md](docs/release-json.md)의 "하위 호환판".
 - 새 악보 알림은 가지 않습니다. 팀원에게는 단톡방에 한 줄 알려 주세요.
-- 확인을 마친 악보만 `isReviewed: true`입니다. 아니면 팀원 폰에 「전사 초안 · 원본 대조 필요」 표시가 붙습니다(`build`가 끝에 그런 악보 이름을 알려 줍니다).
+- 확인을 마친 악보만 `isReviewed: true`입니다. 아니면 팀원 폰에 「전사 초안 · 원본 대조 필요」 표시가 붙습니다(`build`가 권리 요약 다음에 그런 악보 이름을 알려 줍니다). 원본과 대조를 마쳤으면 `release.json`의 그 악보에 `"reviewed": true`를 적고 다시 만드세요. 규칙은 [docs/release-json.md](docs/release-json.md)의 "확인 표시".
 
 ## 이 묶음이 하는 검사와 하지 않는 검사
 
@@ -168,6 +168,7 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 | `… new UUID …` | 원본 사진을 고쳤는데 `id`가 그대로입니다. 새 UUID를 쓰세요 |
 | `… unique stable UUID, title, and local file` | `release.json`의 모든 악보·원본에 서로 다른 `id`, 제목, `file`이 있어야 합니다 |
 | `… scoreBytes "verbatim": … ` | 받은 파일을 그대로 올리는 옵션인데 그 파일을 고쳐야 올릴 수 있습니다(겉봉, 기기 전용 칸, `isProtected: true`, BOM, UTF-8·JSON 아님). 메시지에 파일 이름이 나옵니다. 앱에서 다시 내보내거나 옵션을 빼세요 |
+| `… reviewed …` | `reviewed`는 악보에만, `true`·`false`만(따옴표 없이) 씁니다. `scoreBytes "verbatim"`이면 `"reviewed": true`인 악보 파일이 이미 `isReviewed: true`여야 합니다 |
 | `… updatedAt …` | `2026-11-27` 또는 `2026-11-27T09:30:00Z`·`2026-11-27T18:30:00+09:00` 모양만 됩니다(초 소수점 없음, 악보에만) |
 | `ENOENT` | `file`에 적은 경로에 파일이 없습니다(경로는 `release.json`이 있는 폴더 기준) |
 | `… Rights not acknowledged …` | `release.json` 맨 위에 `"visibility"`(`"public"`/`"locked"`)와 `"rightsAcknowledged": true`가 없습니다. 바로 위에 나온 저작권 안내를 읽고 적으세요 |
@@ -224,7 +225,7 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 
 **Compatibility versions.** A score entry may name `"compatFile"` next to `"file"`: the catalog entry then points to the compatibility file (older apps download it) and lists `file` under `variants` with the feature ids it requires; newer apps pick the richest version they fully understand before downloading. See `docs/release-json.md`.
 
-**Optional fields.** A score may carry `"updatedAt"` (`YYYY-MM-DD`, or `YYYY-MM-DDTHH:MM:SS` followed by `Z` or `±HH:MM`, no fractional seconds — the only forms both apps read) for the app's "recently updated" dot; other forms are rejected. A top-level `"scoreBytes": "verbatim"` publishes each score file's bytes unchanged instead of re-serializing them, so a publisher migrating to this kit keeps the hashes (and URLs) of files it already deployed. It refuses any file that would need rewriting: share envelopes, device-only keys, `isProtected` other than false, a UTF-8 BOM, invalid UTF-8/JSON, or a file failing the usual checks. See `docs/release-json.md`.
+**Optional fields.** A score may carry `"updatedAt"` (`YYYY-MM-DD`, or `YYYY-MM-DDTHH:MM:SS` followed by `Z` or `±HH:MM`, no fractional seconds — the only forms both apps read) for the app's "recently updated" dot; other forms are rejected. A score may also carry `"reviewed": true` once it has been checked against the original: the build then publishes the score file(s) with `isReviewed: true`, so the apps drop the "draft transcription" badge (`false` or omitted keeps the file as is; with `"scoreBytes": "verbatim"` the file itself must already say `isReviewed: true`). Builds list the scores that will still ship as drafts. A top-level `"scoreBytes": "verbatim"` publishes each score file's bytes unchanged instead of re-serializing them, so a publisher migrating to this kit keeps the hashes (and URLs) of files it already deployed. It refuses any file that would need rewriting: share envelopes, device-only keys, `isProtected` other than false, a UTF-8 BOM, invalid UTF-8/JSON, or a file failing the usual checks. See `docs/release-json.md`.
 
 **Checking scores.** `node tools/validate.mjs <files>` judges score files and catalogs with the same rules as the app's JSON import (format versions, feature declarations, meters and timing sections, note positions and duplicates, rolls, authored notation sums and ties) and prints reasons as `part · bar: reason [rule code]`. It does not verify the unfolded playback of printed repeats against the printed source; it warns instead.
 

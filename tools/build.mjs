@@ -110,6 +110,10 @@ export async function build(input, output, baseURL, {log = line => console.error
       if (item.compatFile !== undefined && (typeof item.compatFile !== 'string' || item.compatFile === item.file)) {
         throw new Error('compatFile must be a different local score file');
       }
+      // reviewed(2026-11-29, #187): 원본과 대조를 마친 운영자가 release.json에서 「확인 끝」을 적는다(앱에서는 바꾸지 않는다).
+      // true면 올리는 악보 파일(file·compatFile 모두)의 isReviewed를 true로 고쳐 올려 목록의 needsReview도 false가 된다.
+      // scoreBytes "verbatim"은 바이트를 고칠 수 없으니 파일이 이미 isReviewed: true여야 한다. false나 없음은 파일 그대로다.
+      if (item.reviewed !== undefined && typeof item.reviewed !== 'boolean') throw new Error(`reviewed of "${item.title}" must be true, false, or omitted`);
       const prepared = [];
       for (const file of item.compatFile === undefined ? [item.file] : [item.compatFile, item.file]) {
         const bytes = await readFile(resolve(dirname(input), file));
@@ -164,6 +168,10 @@ export async function build(input, output, baseURL, {log = line => console.error
           for (const key of deviceOnlyKeys) delete score[key];
           score.isProtected = false;
         }
+        if (item.reviewed === true) {
+          if (!verbatim) score.isReviewed = true;
+          else if (score.isReviewed !== true) throw new Error(`scoreBytes "verbatim": ${file} does not say isReviewed: true, but "${item.title}" has "reviewed": true; verbatim keeps the bytes, so the file itself must already say isReviewed: true`);
+        }
         // 구조 검사(schema/score.schema.json). 음가 합·마디 길이 같은 음악적 의미는 앱 쪽 검사 몫이다.
         const problems = validate(scoreSchema, score, {maxErrors: 5});
         if (problems.length) throw new Error(`Score "${item.title}"${file === item.file ? '' : ' (compatFile)'} does not match score.schema.json: ${problems.join('; ')}`);
@@ -198,6 +206,7 @@ export async function build(input, output, baseURL, {log = line => console.error
     for (const item of collection.sources ?? []) {
       checkItem(item);
       if (item.updatedAt !== undefined) throw new Error('updatedAt is only for scores, not sources');
+      if (item.reviewed !== undefined) throw new Error('reviewed is only for scores, not sources');
       const bytes = await readFile(resolve(dirname(input), item.file));
       if (bytes.length === 0 || bytes.length > 20 * 1024 * 1024) throw new Error('Source must be 1 byte to 20 MiB');
       let extension = extname(item.file).slice(1).toLowerCase();
@@ -218,6 +227,12 @@ export async function build(input, output, baseURL, {log = line => console.error
   }
   // 권리 요약 표는 늘 보이고, 공개 저장소에 공개용 라이선스가 아닌 항목이 있으면 아무것도 쓰기 전에 멈춘다.
   rightsGate(visibility, rights, log);
+  // 확인 전 악보 알림(2026-11-29, #187): 오류가 아니라 안내다. 팀원 폰에 초안 표시가 붙는 악보와 표시를 없애는 방법을 알려 준다.
+  const drafts = entries.filter(entry => entry.needsReview === true).map(entry => entry.title);
+  if (drafts.length) {
+    log(`확인 전(전사 초안)으로 나갈 악보 ${drafts.length}곡: ${drafts.join(', ')}`);
+    log('  팀원 폰에 「전사 초안 · 원본 대조 필요」가 붙습니다. 원본과 대조를 마쳤으면 release.json의 그 악보에 "reviewed": true 를 적으세요.');
+  }
   // Original entry IDs identify immutable binary revisions. A changed original needs a new UUID
   // so an installed score can keep referring to the exact image/PDF it was transcribed from.
   let previous;
@@ -295,8 +310,10 @@ const hints = [
   [/compatFile must declare a strict subset/, 'compatFile(하위 호환판)의 requiredFeatures는 file(새 기능판)의 requiredFeatures 중 일부여야 하고, 더 적어야 합니다.'],
   [/compatFile and file must have the same title/, 'compatFile과 file은 같은 곡의 두 판이라 악보 제목(title)이 같아야 합니다.'],
   [/compatFile must be a different/, 'compatFile에는 file과 다른 악보 파일 경로를 적습니다.'],
+  [/"reviewed": true; verbatim/, 'scoreBytes "verbatim"은 파일을 고치지 않고 올리므로 "reviewed": true 로 확인 표시를 넣을 수 없습니다. 악보 파일의 isReviewed를 true로 고친 파일을 쓰거나, 이번 판에서는 scoreBytes "verbatim"을 빼세요(빼면 지문이 바뀝니다).'],
   [/scoreBytes "verbatim"/, 'scoreBytes "verbatim"은 받은 파일을 고치지 않고 올립니다. 겉봉 없는 악보 JSON이어야 하고, 기기 전용 칸·isProtected true·BOM이 없어야 합니다. 이 옵션을 빼면 도구가 고쳐서 올립니다(지문이 바뀝니다).'],
   [/scoreBytes must be/, 'scoreBytes에는 "verbatim"만 쓸 수 있습니다. 필요 없으면 칸을 지우세요.'],
+  [/reviewed (of|is only)/, 'reviewed는 악보에만 쓰고 true 또는 false만 씁니다(따옴표 없이). 원본과 대조를 마친 악보에 "reviewed": true 를 적으면 전사 초안 표시가 사라집니다.'],
   [/updatedAt/, 'updatedAt은 악보에만 쓰고, 2026-11-27 또는 2026-11-27T09:30:00Z / 2026-11-27T18:30:00+09:00 모양이어야 합니다(초 소수점 없음).'],
   [/Source entry reference/,'sourceEntryIDs에 적은 id가 같은 release.json의 sources에 없습니다.'],
   [/ENOENT/, 'release.json에 적은 file 경로에 파일이 없습니다. 경로는 release.json이 있는 폴더 기준입니다.'],
@@ -312,9 +329,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
   try {
     await build(resolve(input), resolve(output), baseURL);
     const report = await verify(resolve(output));
-    const drafts = report.drafts;
+    // 전사 초안으로 나갈 악보 목록은 build()가 권리 요약 다음에 알려 준다(두 도구가 같은 줄을 낸다).
     console.log(`목록을 만들었습니다: 악보 ${report.scores}개 · 원본 ${report.sources}개 → ${output}/`);
-    if (drafts.length) console.log(`전사 초안 표시가 붙는 악보(isReviewed가 true가 아님): ${drafts.join(', ')}`);
     const link = new URL('catalog.json', baseURL.endsWith('/') ? baseURL : baseURL + '/').href;
     console.log(`팀원에게 줄 링크: ${link}`);
     console.log(`다음: ${output}/ 폴더 안의 내용을 이 주소에 올리세요. 올린 뒤 확인: node tools/check-live.mjs ${link}`);

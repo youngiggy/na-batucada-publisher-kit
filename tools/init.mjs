@@ -9,6 +9,7 @@ import {pathToFileURL} from 'node:url';
 // 만들어진 release.json의 "repertoire"(곡 묶음)·"version"(판본)·팀 이름을 고치고, 어느 사진이 어느 악보의 원본인지
 // "sourceEntryIDs"를 채우세요. 이미 release.json이 있으면 덮어쓰지 않고 멈춥니다.
 // `곡.json`과 `곡-compat.json`이 함께 있으면 `곡.json` 항목에 "compatFile"로 묶습니다(docs/release-json.md "하위 호환판").
+// 확인 전 악보(isReviewed가 true가 아님)에는 "reviewed": false 를 둡니다. 원본과 대조를 마치면 true로 바꾸세요(docs/release-json.md "확인 표시").
 // 저작권(2026-11-28): 초안은 "visibility": "locked", "rightsAcknowledged": false와 빈 "attribution" 자리를 둡니다.
 // 저작권 안내를 읽고 권리를 확인한 사람이 직접 true로 바꿔야 build가 목록을 만듭니다(JSON에는 주석을 둘 수 없어 설명은 실행 화면에 냅니다).
 const SOURCE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'pdf', 'heic', 'heif', 'tif', 'tiff', 'webp'];
@@ -31,7 +32,15 @@ export async function init(folder) {
       scores.push({id: randomUUID(), title: String(score.title ?? basename(name, '.json')).slice(0, 120), file: name,
         attribution: {composer: '', arranger: '', source: '', license: ''}});
       // 새 기능판 `곡.json` 옆에 하위 호환판 `곡-compat.json`이 있으면 한 항목으로 묶는다(옛 앱은 하위 호환판을 받는다).
-      if (names.includes(name.replace(/\.json$/i, '-compat.json'))) scores.at(-1).compatFile = name.replace(/\.json$/i, '-compat.json');
+      const compatFile = name.replace(/\.json$/i, '-compat.json');
+      let reviewed = score.isReviewed === true;
+      if (names.includes(compatFile)) {
+        scores.at(-1).compatFile = compatFile;
+        try { const compat = JSON.parse(await readFile(join(folder, compatFile), 'utf8')); reviewed &&= (compat?.score ?? compat)?.isReviewed === true; }
+        catch { reviewed = false; }
+      }
+      // 확인 전 악보(isReviewed가 true가 아님)에는 "reviewed": false 자리를 둔다. 원본과 대조를 마치면 true로 바꾼다(2026-11-29, #187).
+      if (!reviewed) scores.at(-1).reviewed = false;
     } else if (SOURCE_EXTENSIONS.includes(extension)) {
       sources.push({id: randomUUID(), title: basename(name, extname(name)).slice(0, 120), file: name, attribution: {source: '', license: ''}});
     }
@@ -57,6 +66,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     console.log(`${result.target} 초안을 만들었습니다(악보 ${result.scores}개, 원본 ${result.sources}개).`);
     console.log('열어서 팀 이름·곡 묶음·판본을 고치고, 원본 사진이 있는 악보에는 "sourceEntryIDs": ["<원본 id>"]를 적으세요.');
     console.log('각 id는 그 악보·사진의 이름표입니다. 한번 올린 뒤에는 바꾸지 마세요(바꾸면 새 악보로 보입니다).');
+    console.log('"reviewed": false 가 붙은 악보는 팀원 폰에 「전사 초안 · 원본 대조 필요」가 붙습니다. 원본과 대조를 마치면 true로 바꾸세요.');
     console.log('');
     console.log('저작권: 초안은 "visibility": "locked"(번호로 잠근 저장소), "rightsAcknowledged": false 입니다. 이대로는 build가 멈춥니다.');
     console.log('  1. node tools/build.mjs 를 한 번 돌리면 나오는 저작권 안내(README "저작권 안내")를 읽습니다.');

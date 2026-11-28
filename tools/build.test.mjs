@@ -347,6 +347,84 @@ test('updatedAt: 두 앱이 읽는 모양만 받아 needsReview 바로 다음에
 // bare: visibility·rightsAcknowledged 없는 설명 파일(시험마다 직접 적는다).
 const bare = (scores, extra = {}) => ({collections: descriptor(scores, extra).collections});
 const capture = () => { const lines = []; return {lines, log: line => lines.push(...String(line).split('\n'))}; };
+
+// reviewed(2026-11-29, #187): 원본과 대조를 마친 운영자가 release.json에 "reviewed": true 를 적으면 초안 표시가 사라진다.
+test('reviewed: true면 올리는 악보(하위 호환판 포함)의 isReviewed가 true가 되고 needsReview가 false다', async () => temporary('reviewed', async root => {
+  const draft = {...await example('basic-caixa-v4.json'), isReviewed: false};
+  await writeFile(join(root, 'draft.json'), JSON.stringify(draft));
+  await writeFile(join(root, 'draft-compat.json'), JSON.stringify(draft));
+  await writeFile(join(root, 'draft-full.json'), JSON.stringify(richer(draft)));
+  const input = join(root, 'release.json');
+  const run = async (reviewed, name) => {
+    const extra = reviewed === undefined ? {} : {reviewed};
+    await writeFile(input, JSON.stringify(descriptor([
+      {id: randomUUID(), title: '초안', file: 'draft.json', ...extra},
+      {id: randomUUID(), title: '두 판', file: 'draft-full.json', compatFile: 'draft-compat.json', ...extra}])));
+    const out = capture();
+    await build(input, join(root, name), BASE, {log: out.log});
+    const catalog = JSON.parse(await readFile(join(root, name, 'catalog.json'), 'utf8'));
+    const scores = [];
+    for (const sha256 of [catalog.entries[0].sha256, catalog.entries[1].sha256, catalog.entries[1].variants[0].sha256]) {
+      scores.push(JSON.parse(await readFile(join(root, name, 'scores', `${sha256}.json`), 'utf8')));
+    }
+    return {catalog, scores, lines: out.lines};
+  };
+  const marked = await run(true, 'marked');
+  assert.deepEqual(marked.catalog.entries.map(entry => entry.needsReview), [false, false]);
+  assert.deepEqual(marked.scores.map(score => score.isReviewed), [true, true, true]);
+  assert.ok(!JSON.stringify(marked.catalog).includes('reviewed"'), 'reviewed는 목록에 싣지 않는다');
+  assert.ok(!marked.lines.some(line => line.includes('확인 전(전사 초안)')));
+  assert.deepEqual((await verify(join(root, 'marked'))).drafts, []);
+  // false와 없음은 지금처럼 파일 그대로다. 초안으로 나갈 악보 이름과 고치는 방법을 안내한다(오류 아님).
+  for (const reviewed of [false, undefined]) {
+    const {catalog, scores, lines} = await run(reviewed, `kept-${reviewed}`);
+    assert.deepEqual(catalog.entries.map(entry => entry.needsReview), [true, true], String(reviewed));
+    assert.deepEqual(scores.map(score => score.isReviewed), [false, false, false], String(reviewed));
+    assert.ok(lines.includes('확인 전(전사 초안)으로 나갈 악보 2곡: 초안, 두 판'), String(reviewed));
+    assert.ok(lines.some(line => line.includes('"reviewed": true') && line.includes('「전사 초안 · 원본 대조 필요」')), String(reviewed));
+  }
+}));
+
+test('reviewed: 참/거짓이 아닌 값·원본 항목은 거절하고, verbatim은 파일이 이미 확인된 것만 받는다', async () => temporary('reviewed-invalid', async root => {
+  const text = await readFile(join(kit, 'example', 'scores', 'basic-caixa-v4.json'), 'utf8');
+  await writeFile(join(root, 'reviewed.json'), text);
+  await writeFile(join(root, 'draft.json'), JSON.stringify({...JSON.parse(text), isReviewed: false}, null, 2) + '\n');
+  await writeFile(join(root, 'image.png'), Buffer.from([137, 80, 78, 71]));
+  const input = join(root, 'release.json'), output = join(root, 'output');
+  await writeFile(input, JSON.stringify(descriptor([{id: randomUUID(), title: '연습', file: 'draft.json'}])));
+  await build(input, output, BASE);
+  const previous = await readFile(join(output, 'catalog.json'), 'utf8');
+  for (const reviewed of ['true', 1, null, 'yes', {}]) {
+    await writeFile(input, JSON.stringify(descriptor([{id: randomUUID(), title: '연습', file: 'draft.json', reviewed}])));
+    await assert.rejects(build(input, output, BASE), /reviewed of "연습" must be true, false, or omitted/, String(reviewed));
+  }
+  await writeFile(input, JSON.stringify({...ACK, collections: [{repertoire: '곡 묶음', version: '판본',
+    sources: [{id: randomUUID(), title: '원본', file: 'image.png', reviewed: true}]}]}));
+  await assert.rejects(build(input, output, BASE), /reviewed is only for scores/);
+  // verbatim은 바이트를 고칠 수 없다: 확인 전 파일에 reviewed: true면 거절, 이미 확인된 파일은 바이트 그대로 올린다.
+  await writeFile(input, JSON.stringify({scoreBytes: 'verbatim', ...descriptor([{id: randomUUID(), title: '연습', file: 'draft.json', reviewed: true}])}));
+  await assert.rejects(build(input, output, BASE), /scoreBytes "verbatim": draft\.json does not say isReviewed: true/);
+  assert.equal(await readFile(join(output, 'catalog.json'), 'utf8'), previous);
+  await writeFile(input, JSON.stringify({scoreBytes: 'verbatim', ...descriptor([{id: randomUUID(), title: '연습', file: 'reviewed.json', reviewed: true}])}));
+  const [entry] = await build(input, output, BASE);
+  assert.equal(entry.needsReview, false);
+  assert.equal(entry.sha256, sha(Buffer.from(text)));
+  assert.deepEqual(await readFile(join(output, 'scores', `${entry.sha256}.json`)), Buffer.from(text));
+}));
+
+test('init은 확인 전 악보(isReviewed가 true가 아님)에 "reviewed": false 자리를 둔다', async () => temporary('init-reviewed', async root => {
+  await copyFile(join(kit, 'example', 'scores', 'basic-caixa-v4.json'), join(root, '확인됨.json'));
+  await copyFile(join(kit, 'example', 'scores', 'rua-em-festa-v4.json'), join(root, '초안.json'));
+  const compat = await example('basic-caixa-v4.json');
+  await writeFile(join(root, '두 판-compat.json'), JSON.stringify({...compat, isReviewed: false}));
+  await writeFile(join(root, '두 판.json'), JSON.stringify(richer(compat)));
+  await init(root);
+  const release = JSON.parse(await readFile(join(root, 'release.json'), 'utf8'));
+  const byFile = Object.fromEntries(release.collections[0].scores.map(item => [item.file, item]));
+  assert.equal(byFile['확인됨.json'].reviewed, undefined);
+  assert.equal(byFile['초안.json'].reviewed, false);
+  assert.equal(byFile['두 판.json'].reviewed, false, '하위 호환판이 확인 전이면 항목도 확인 전');
+}));
 const rightsCase = async (root, {release, ext}) => {
   const score = await example('basic-caixa-v4.json');
   if (ext !== undefined) score.ext = ext;

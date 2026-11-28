@@ -171,7 +171,7 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 | 「앱 업데이트 필요」가 붙은 악보 | 팀원 앱이 그 악보의 기능을 아직 모릅니다. 팀원이 앱을 새 버전으로 바꾸면 됩니다. 옛 앱도 받게 하려면 하위 호환판(`compatFile`)을 함께 올리세요 |
 | 잠근 저장소: 번호가 맞는데 거절 | 서버의 번호 지문(`CATALOG_ACCESS_CODE_SHA256`)이 다른 번호로 만들어졌을 수 있습니다. [docs/locked-worker.md](docs/locked-worker.md)의 "번호를 바꾸려면" |
 | 잠근 저장소: 503 `access_code_not_configured` | 비밀값 두 개와 속도 제한(`ACCESS_RATE_LIMIT`) 중 빠진 것이 있습니다 |
-| 잠근 저장소: 429 | 번호 확인을 1분에 5번 넘게 했습니다. 잠시 뒤 다시 하세요 |
+| 잠근 저장소: 429 | 번호 확인을 짧은 시간에 너무 많이 했습니다(설정은 IP당 1분 5번이지만 Cloudflare가 대략적으로 세어 정확한 횟수는 아닙니다). 잠시 뒤 다시 하세요 |
 
 ## 지켜야 할 규칙
 
@@ -187,6 +187,10 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 - 목록의 파일 주소는 목록과 **다른 곳(예: 다른 호스트)이어도 앱이 받습니다.** 다만 번호로 잠근 저장소의 열쇠는 **목록과 같은 출처에만** 보내므로, 다른 곳에 둔 파일은 열쇠 없이 받아져야 합니다. 이 묶음의 도구는 목록과 파일을 항상 **같은 주소 아래**에 만듭니다.
 - 팀 로고는 목록과 **같은 출처**에서만 받습니다(512 KiB 이하, PNG/JPEG).
 - 목록은 1 MiB·항목 2,000개, 파일은 개당 20 MiB가 한계입니다.
+
+## 문의
+
+막히는 곳이나 고칠 점은 이 저장소의 GitHub 이슈(https://github.com/youngiggy/na-batucada-publisher-kit/issues)에 남겨 주세요. 접근 번호·열쇠·팀 악보 주소 같은 비밀은 이슈에 적지 마세요.
 
 ## 라이선스
 
@@ -217,5 +221,7 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 **Checking scores.** `node tools/validate.mjs <files>` judges score files and catalogs with the same rules as the app's JSON import (format versions, feature declarations, meters and timing sections, note positions and duplicates, rolls, authored notation sums and ties) and prints reasons as `part · bar: reason [rule code]`. It does not verify the unfolded playback of printed repeats against the printed source; it warns instead. The normative format spec is `docs/formats/SPEC.md` in the app repository.
 
 **Important.** The app does not follow redirects, so build with the final address. Do not publish other people's scores in a public library. File hashes only prove that bytes did not change.
+
+**Contact.** Open an issue at https://github.com/youngiggy/na-batucada-publisher-kit/issues (never post access codes, keys or private library URLs).
 
 **License.** Code, schemas and docs: MIT (`LICENSE`). Example scores and images in `example/`: CC0 1.0 (`example/LICENSE`). Neither license grants use of the "Na Batucada" app name or icon.

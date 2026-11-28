@@ -61,7 +61,7 @@ export async function checkLive(catalogURL, {code, token, fetcher = fetch, allow
     const exchange = await get(new URL('/api/access', base).href, {'Content-Type': 'application/json'},
       {method: 'POST', body: JSON.stringify({code})});
     if (exchange.status === 401) throw new Error('접근 번호가 맞지 않습니다(서버의 CATALOG_ACCESS_CODE_SHA256과 다름)');
-    if (exchange.status === 429) throw new Error('번호 확인을 너무 자주 했습니다(1분에 5번). 잠시 뒤 다시 하세요');
+    if (exchange.status === 429) throw new Error('번호 확인을 너무 자주 했습니다(대략 1분에 5번). 잠시 뒤 다시 하세요');
     if (exchange.status === 503) throw new Error('서버에 접근 번호 설정이 아직 없습니다(비밀값 CATALOG_ACCESS_CODE_SHA256·CATALOG_ACCESS_TOKEN, 속도 제한 ACCESS_RATE_LIMIT)');
     if (!exchange.ok) throw new Error(`번호 확인 응답이 이상합니다(${exchange.status})`);
     bearer = (await exchange.json()).accessToken;

@@ -17,9 +17,9 @@
 ## 공개 전에 사람이 한 번 더 볼 것
 
 1. ~~**라이선스 결정**~~ — 2026-11-27 정함: 코드·스키마·문서 MIT(`LICENSE`), `example/` CC0 1.0(`example/LICENSE`, 공식 전문 포함), 저작권자는 App Store 저작권 표기와 같은 이름(LICENSE 파일). README "라이선스" 절·`example/RIGHTS.md`·`package.json` 반영.
-2. **공개 저장소 이름**: 2026-11-27 `na-batucada-publisher-kit`로 정함. README 맨 위 제목을 「(publisher kit)」로 맞췄다. 저장소 주소는 만든 뒤 적는다. 이 묶음 안에는 저장소 주소를 적지 않았다.
+2. **공개 저장소 이름**: 2026-11-27 `na-batucada-publisher-kit`로 정함. README 맨 위 제목을 「(publisher kit)」로 맞췄다. 2026-11-28 `https://github.com/youngiggy/na-batucada-publisher-kit`로 **비공개** 생성(새 기록, 앱 저장소 기록 없음). 공개 전환은 사용자 확인 뒤. 이 묶음 안에는 저장소 주소를 적지 않았다.
 3. **이 파일을 공개 저장소에 둘지**. 점검 기록이라 공개해도 해롭지 않게 썼지만, 필요 없으면 옮기지 않는다.
-4. **`package.json`**: `"private": true`(npm 발행 방지)는 그대로 둔다. `engines`는 Node 20 이상이라고 적었지만 **Node 25.2.1로만 시험했다**(20·22 미확인). 공개 전에 20에서 `npm test`를 한 번 돌린다. (2026-11-27 코드 훑기: Node 20 이후에 생긴 API — `import.meta.dirname`, `fs.glob`, `Set` 집합 메서드, `Object.groupBy`, `Array.fromAsync` 등 — 는 쓰지 않는다. `Intl.Segmenter`는 Node 16부터. 이 맥에는 Node 20이 없어 실행 확인은 아직이다.)
+4. **`package.json`**: `"private": true`(npm 발행 방지)는 그대로 둔다. `engines`는 Node 20 이상이라고 적었지만 **Node 25.2.1로만 시험했다**(20·22 미확인). 공개 전에 20에서 `npm test`를 한 번 돌린다. (2026-11-27 코드 훑기: Node 20 이후에 생긴 API — `import.meta.dirname`, `fs.glob`, `Set` 집합 메서드, `Object.groupBy`, `Array.fromAsync` 등 — 는 쓰지 않는다. `Intl.Segmenter`는 Node 16부터. 이 맥에는 Node 20이 없어 실행 확인은 아직이다.) → **2026-11-28 확인**: 키트 저장소 GitHub Actions(`.github/workflows/test.yml`)에서 Node 20·22·24 모두 시험·leak-scan·예제 build/verify 통과.
 5. **`wrangler` 버전과 잠금 파일**: `wrangler 4.154.0`으로 고정했지만 `package-lock.json`은 만들지 않았다(`npm install`이 필요한 환경이 아니었다). 공개 저장소에서 `npm install`해 잠금 파일을 만들지 정한다.
 6. **번호 잠금 배포 순서 실행 확인**: `docs/locked-worker.md`의 `wrangler deploy`·`secret put` 순서와 `ratelimits` 설정은 실제로 실행하지 못했다. 공개 전에 **새 Cloudflare 계정(또는 시험용 이름)** 에서 처음부터 끝까지 한 번 따라 해 보고(마지막 확인은 `check-live … --expect output --health --strict`, 2026-11-27 추가 옵션의 실제 인터넷 응답도 이때 처음 확인한다), 그 시험 서비스는 지운다. 이 일은 사용자 승인으로 한다.
 7. **공개 저장소 올리기 확인**: `docs/public-hosting.md`의 GitHub Pages 예(`.nojekyll`, 캐시로 인한 잠깐의 404 설명)를 실제 Pages에서 한 번 확인하고 `check-live`가 통과하는지 본다. 캐시 시간 설명("보통 몇 분")은 서비스 설정에 따라 다르다.

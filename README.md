@@ -153,7 +153,7 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 
 앱 밖에서 악보 파일을 만들거나 읽는 프로그램을 짜거나, AI에게 악보를 만들게 할 때 쓰는 자료입니다.
 
-- [spec/SPEC.md](spec/SPEC.md): 형식 버전 1~4와 목록 버전 1~2의 규범(MUST/SHOULD), 칸 사전, 박·초 계산, 거절 규칙과 규칙 코드, 호환(`ext`·`variants`). AI 에이전트에게 줄 때는 11장을 보세요.
+- [spec/SPEC.md](spec/SPEC.md)(영어 번역 [spec/SPEC.en.md](spec/SPEC.en.md), 규범은 한국어판): 형식 버전 1~4와 목록 버전 1~2의 규범(MUST/SHOULD), 칸 사전, 박·초 계산, 거절 규칙과 규칙 코드, 호환(`ext`·`variants`). AI 에이전트에게 줄 때는 11장을 보세요.
 - [spec/conformance/](spec/conformance/README.md): 형식 버전마다 **앱이 받는 파일**과 **거절하는 파일**, 그리고 앱 코드가 계산한 해석 결과(`expected.json`: 마디·음표의 박과 초, 대체 재생 결과). 내 구현이 이 결과와 같으면 앱과 같게 읽는 것입니다. 이 묶음의 검사기도 시험(`node --test`)에서 이 샘플로 판정을 확인합니다.
 - 두 사본은 앱 저장소의 정본과 같게 유지합니다. 고칠 곳은 이슈로 알려 주세요.
 
@@ -228,7 +228,7 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 
 **Checking scores.** `node tools/validate.mjs <files>` judges score files and catalogs with the same rules as the app's JSON import (format versions, feature declarations, meters and timing sections, note positions and duplicates, rolls, authored notation sums and ties) and prints reasons as `part · bar: reason [rule code]`. It does not verify the unfolded playback of printed repeats against the printed source; it warns instead.
 
-**Format spec and samples.** The normative score/catalog specification is `spec/SPEC.md` (Korean; section 11 explains how to hand it to an AI agent). `spec/conformance/` holds, per format version, files the app accepts, files it rejects (each breaking one rule, with the rule code), and `expected.json` with the app-computed interpretation (bar and note positions in quarters and seconds, fallback results). An implementation that matches these results reads files the same way as the app. Both are kept identical to the app repository's copies; report problems as issues.
+**Format spec and samples.** The normative score/catalog specification is `spec/SPEC.md` (Korean); an English translation is `spec/SPEC.en.md` (the Korean text wins where they differ, and the translation carries a notice when it falls behind). Section 11 explains how to hand it to an AI agent. `spec/conformance/` holds, per format version, files the app accepts, files it rejects (each breaking one rule, with the rule code), and `expected.json` with the app-computed interpretation (bar and note positions in quarters and seconds, fallback results). An implementation that matches these results reads files the same way as the app. Both are kept identical to the app repository's copies; report problems as issues.
 
 **Important.** The app does not follow redirects, so build with the final address. Do not publish other people's scores in a public library. File hashes only prove that bytes did not change.
 

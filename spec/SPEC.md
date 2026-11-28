@@ -4,6 +4,8 @@
 >
 > This is a copy of the Na Batucada score file specification published with the kit. Report problems as issues on the kit repository instead of editing this copy.
 
+> English: [SPEC.en.md](SPEC.en.md) (번역. 규범은 이 한국어판이다. 이 문서를 고치면 `make capabilities-check`가 영어판이 옛 판이라고 경고한다)
+
 Na Batucada(iPhone·Android 리듬 연습 앱)가 읽는 **악보 JSON 파일**과 팀 저장소의 **다운로드 목록(`catalog.json`)** 의 규범 스펙이다. 이 저장소를 본 적 없는 개발자나 AI 에이전트가 이 문서만 보고 파일을 읽는 프로그램(reader)이나 만드는 프로그램(writer)을 구현할 수 있게 쓴다.
 
 | 문서 | 역할 |

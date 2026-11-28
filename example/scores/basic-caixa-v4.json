@@ -1,0 +1,886 @@
+{
+  "barCount": 4,
+  "beatsPerBar": 4,
+  "bpm": 90,
+  "createdAt": 816480000.0,
+  "formatVersion": 4,
+  "id": "4C96BD58-6495-5FA8-B33C-9F400BA2FB75",
+  "isProtected": false,
+  "isReviewed": true,
+  "notatedMeter": {
+    "denominator": 4,
+    "numerator": 4
+  },
+  "notation": {
+    "parts": [
+      {
+        "measures": [
+          {
+            "barIndex": 0,
+            "bpm": 90,
+            "elements": [
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "id": "7C77A111-88C9-5E57-80CB-205D4BE222A4",
+                "kind": "note",
+                "noteID": "7C77A111-88C9-5E57-80CB-205D4BE222A4",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 0
+                },
+                "value": "quarter"
+              },
+              {
+                "beamGroup": "9EADA874-B8DE-5DA4-B1BD-4A58D9C8B6AD",
+                "dots": 0,
+                "duration": {
+                  "denominator": 2,
+                  "numerator": 1
+                },
+                "id": "849BA8AC-73FA-5329-A6D4-B5C63AD9FCA5",
+                "kind": "note",
+                "noteID": "849BA8AC-73FA-5329-A6D4-B5C63AD9FCA5",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "value": "eighth"
+              },
+              {
+                "beamGroup": "9EADA874-B8DE-5DA4-B1BD-4A58D9C8B6AD",
+                "dots": 0,
+                "duration": {
+                  "denominator": 2,
+                  "numerator": 1
+                },
+                "id": "902568B4-E1B7-5D4E-8056-F21859BF0251",
+                "kind": "note",
+                "noteID": "902568B4-E1B7-5D4E-8056-F21859BF0251",
+                "onset": {
+                  "denominator": 2,
+                  "numerator": 3
+                },
+                "value": "eighth"
+              },
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "id": "B980E862-8EE1-5D62-8A94-00ED31DF4819",
+                "kind": "rest",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "value": "quarter"
+              },
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "id": "0F0BED8B-8955-559C-8E5A-BD31407A9E08",
+                "kind": "note",
+                "noteID": "0F0BED8B-8955-559C-8E5A-BD31407A9E08",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 3
+                },
+                "value": "quarter"
+              }
+            ],
+            "id": "0CAD15C4-3183-5427-B1EA-BA5BECE94DF3",
+            "meter": {
+              "denominator": 4,
+              "numerator": 4
+            }
+          },
+          {
+            "barIndex": 1,
+            "bpm": 90,
+            "elements": [
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "id": "7013A803-5D05-5686-99F2-BA8F4DB61F53",
+                "kind": "note",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 0
+                },
+                "tieFrom": "0F0BED8B-8955-559C-8E5A-BD31407A9E08",
+                "value": "quarter"
+              },
+              {
+                "beamGroup": "975DF42B-056A-5031-831D-53B92756A22F",
+                "dots": 0,
+                "duration": {
+                  "denominator": 3,
+                  "numerator": 1
+                },
+                "id": "88E121DD-372C-57E7-95F6-6526279502A5",
+                "kind": "note",
+                "noteID": "88E121DD-372C-57E7-95F6-6526279502A5",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "tuplet": {
+                  "actual": 3,
+                  "groupID": "35755BE1-8D96-5B2E-A24A-94411FCF2E3E",
+                  "normal": 2
+                },
+                "value": "eighth"
+              },
+              {
+                "beamGroup": "975DF42B-056A-5031-831D-53B92756A22F",
+                "dots": 0,
+                "duration": {
+                  "denominator": 3,
+                  "numerator": 1
+                },
+                "id": "38B392D6-F069-57A8-819A-BE4B6D4DFD0E",
+                "kind": "note",
+                "noteID": "38B392D6-F069-57A8-819A-BE4B6D4DFD0E",
+                "onset": {
+                  "denominator": 3,
+                  "numerator": 4
+                },
+                "tuplet": {
+                  "actual": 3,
+                  "groupID": "35755BE1-8D96-5B2E-A24A-94411FCF2E3E",
+                  "normal": 2
+                },
+                "value": "eighth"
+              },
+              {
+                "beamGroup": "975DF42B-056A-5031-831D-53B92756A22F",
+                "dots": 0,
+                "duration": {
+                  "denominator": 3,
+                  "numerator": 1
+                },
+                "id": "57D3718B-5D38-505F-963A-7DCFF1ED5A2E",
+                "kind": "note",
+                "noteID": "57D3718B-5D38-505F-963A-7DCFF1ED5A2E",
+                "onset": {
+                  "denominator": 3,
+                  "numerator": 5
+                },
+                "tuplet": {
+                  "actual": 3,
+                  "groupID": "35755BE1-8D96-5B2E-A24A-94411FCF2E3E",
+                  "normal": 2
+                },
+                "value": "eighth"
+              },
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "id": "EE1E5E53-EAD5-5427-8CF1-9726CA2379FD",
+                "kind": "rest",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "value": "half"
+              }
+            ],
+            "id": "117BB6A5-5D9D-5526-8D45-861B8CC3F014",
+            "meter": {
+              "denominator": 4,
+              "numerator": 4
+            }
+          },
+          {
+            "barIndex": 2,
+            "bpm": 90,
+            "elements": [
+              {
+                "beamGroup": "6D20FC68-7BB8-55F5-A32E-87833B8611F9",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "3D10F361-05CF-5A58-A905-BEF7BF30F67A",
+                "kind": "note",
+                "noteID": "3D10F361-05CF-5A58-A905-BEF7BF30F67A",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 0
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "6D20FC68-7BB8-55F5-A32E-87833B8611F9",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "CE041377-35E9-5B0E-AD1C-B825B0DDE29C",
+                "kind": "note",
+                "noteID": "CE041377-35E9-5B0E-AD1C-B825B0DDE29C",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "6D20FC68-7BB8-55F5-A32E-87833B8611F9",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "1AC4B507-A1E1-5725-951C-4C532612EA7E",
+                "kind": "note",
+                "noteID": "1AC4B507-A1E1-5725-951C-4C532612EA7E",
+                "onset": {
+                  "denominator": 2,
+                  "numerator": 1
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "6D20FC68-7BB8-55F5-A32E-87833B8611F9",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "5DF3B286-41DF-5761-815B-28BB60673D24",
+                "kind": "note",
+                "noteID": "5DF3B286-41DF-5761-815B-28BB60673D24",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 3
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "4DD50071-6901-5452-B540-9CAD0DF86358",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "427857BA-F241-50FE-A699-3E5FC0343FD5",
+                "kind": "note",
+                "noteID": "427857BA-F241-50FE-A699-3E5FC0343FD5",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "4DD50071-6901-5452-B540-9CAD0DF86358",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "13C5B280-FE3B-504D-888E-183D5FFF20ED",
+                "kind": "note",
+                "noteID": "13C5B280-FE3B-504D-888E-183D5FFF20ED",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 5
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "4DD50071-6901-5452-B540-9CAD0DF86358",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "AF361D3C-0874-5F93-85F7-9487C0F32588",
+                "kind": "note",
+                "noteID": "AF361D3C-0874-5F93-85F7-9487C0F32588",
+                "onset": {
+                  "denominator": 2,
+                  "numerator": 3
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "4DD50071-6901-5452-B540-9CAD0DF86358",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "49EB1D19-BE48-50F9-96B3-1F4F3AC83BC1",
+                "kind": "note",
+                "noteID": "49EB1D19-BE48-50F9-96B3-1F4F3AC83BC1",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 7
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "1A80900D-B52A-5C8E-8A9D-FB2579841AF9",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "D9B59669-C889-55EA-AA8F-2C0EEE8BE88C",
+                "kind": "note",
+                "noteID": "D9B59669-C889-55EA-AA8F-2C0EEE8BE88C",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "1A80900D-B52A-5C8E-8A9D-FB2579841AF9",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "137A9576-EADD-53C6-862D-37FFF842CA53",
+                "kind": "note",
+                "noteID": "137A9576-EADD-53C6-862D-37FFF842CA53",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 9
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "1A80900D-B52A-5C8E-8A9D-FB2579841AF9",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "A48616A0-78A3-5285-BFF9-DA782FC31693",
+                "kind": "note",
+                "noteID": "A48616A0-78A3-5285-BFF9-DA782FC31693",
+                "onset": {
+                  "denominator": 2,
+                  "numerator": 5
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "1A80900D-B52A-5C8E-8A9D-FB2579841AF9",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "F7FA1619-B2DD-5D2B-864B-ADFFAADEB976",
+                "kind": "note",
+                "noteID": "F7FA1619-B2DD-5D2B-864B-ADFFAADEB976",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 11
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "E2471C66-3C80-502A-AA7A-AFF9F41A9BDF",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "B882A554-8B22-5699-9355-A1C04AC4F7CA",
+                "kind": "note",
+                "noteID": "B882A554-8B22-5699-9355-A1C04AC4F7CA",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 3
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "E2471C66-3C80-502A-AA7A-AFF9F41A9BDF",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "3020A1CC-7D28-559F-BAED-6FB6ED380D74",
+                "kind": "note",
+                "noteID": "3020A1CC-7D28-559F-BAED-6FB6ED380D74",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 13
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "E2471C66-3C80-502A-AA7A-AFF9F41A9BDF",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "7BA06494-39C3-5989-B626-8E1D5448B6E6",
+                "kind": "note",
+                "noteID": "7BA06494-39C3-5989-B626-8E1D5448B6E6",
+                "onset": {
+                  "denominator": 2,
+                  "numerator": 7
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "E2471C66-3C80-502A-AA7A-AFF9F41A9BDF",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "51382CC7-CAF0-53B1-AFBC-AEE1A24F3D5E",
+                "kind": "note",
+                "noteID": "51382CC7-CAF0-53B1-AFBC-AEE1A24F3D5E",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 15
+                },
+                "value": "sixteenth"
+              }
+            ],
+            "id": "8B26F2F8-0B70-52A5-BA43-09E2F339BBD8",
+            "meter": {
+              "denominator": 4,
+              "numerator": 4
+            }
+          },
+          {
+            "barIndex": 3,
+            "bpm": 90,
+            "elements": [
+              {
+                "beamGroup": "990C716F-6A86-5A2C-9293-0F3D58951A50",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "9C8973DB-3AEE-52C9-81BE-7F6D6453ECB5",
+                "kind": "note",
+                "noteID": "9C8973DB-3AEE-52C9-81BE-7F6D6453ECB5",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 0
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "990C716F-6A86-5A2C-9293-0F3D58951A50",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "1E9A52C0-A96A-57D2-9ED4-2995FA6D3EC3",
+                "kind": "note",
+                "noteID": "1E9A52C0-A96A-57D2-9ED4-2995FA6D3EC3",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "990C716F-6A86-5A2C-9293-0F3D58951A50",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "15BA6BAE-1ECA-5DE7-B687-FDDFCF6BAF19",
+                "kind": "note",
+                "noteID": "15BA6BAE-1ECA-5DE7-B687-FDDFCF6BAF19",
+                "onset": {
+                  "denominator": 2,
+                  "numerator": 1
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "990C716F-6A86-5A2C-9293-0F3D58951A50",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "D148CCAF-7D21-5178-B395-20DC317A7376",
+                "kind": "note",
+                "noteID": "D148CCAF-7D21-5178-B395-20DC317A7376",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 3
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "29921B77-2A86-55CC-8435-C7B4720665ED",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "C8C26CC9-07F9-5AFE-A82A-DBCE038EDEC8",
+                "kind": "note",
+                "noteID": "C8C26CC9-07F9-5AFE-A82A-DBCE038EDEC8",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "29921B77-2A86-55CC-8435-C7B4720665ED",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "4137E23E-6AA1-58F4-8DEC-6201636DEA2F",
+                "kind": "note",
+                "noteID": "4137E23E-6AA1-58F4-8DEC-6201636DEA2F",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 5
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "29921B77-2A86-55CC-8435-C7B4720665ED",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "717D902F-43A5-583A-B8A3-74964D4FC02B",
+                "kind": "note",
+                "noteID": "717D902F-43A5-583A-B8A3-74964D4FC02B",
+                "onset": {
+                  "denominator": 2,
+                  "numerator": 3
+                },
+                "value": "sixteenth"
+              },
+              {
+                "beamGroup": "29921B77-2A86-55CC-8435-C7B4720665ED",
+                "dots": 0,
+                "duration": {
+                  "denominator": 4,
+                  "numerator": 1
+                },
+                "id": "0BDAA902-2932-5735-B152-BAC7B09B53E4",
+                "kind": "note",
+                "noteID": "0BDAA902-2932-5735-B152-BAC7B09B53E4",
+                "onset": {
+                  "denominator": 4,
+                  "numerator": 7
+                },
+                "value": "sixteenth"
+              },
+              {
+                "dots": 1,
+                "duration": {
+                  "denominator": 2,
+                  "numerator": 3
+                },
+                "id": "E3DC9847-C361-5F5B-AC21-47529310C37C",
+                "kind": "note",
+                "noteID": "E3DC9847-C361-5F5B-AC21-47529310C37C",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "value": "quarter"
+              },
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 2,
+                  "numerator": 1
+                },
+                "id": "CF99B753-DA13-5DF9-8411-6DC726255C4A",
+                "kind": "note",
+                "noteID": "CF99B753-DA13-5DF9-8411-6DC726255C4A",
+                "onset": {
+                  "denominator": 2,
+                  "numerator": 7
+                },
+                "value": "eighth"
+              }
+            ],
+            "id": "D81DAD1A-7CAE-517E-91A3-CE6C6ED12175",
+            "meter": {
+              "denominator": 4,
+              "numerator": 4
+            }
+          }
+        ],
+        "trackID": "1325CECA-2E80-546B-AC67-5EC6A8393EB8"
+      }
+    ],
+    "source": "authored",
+    "version": 1
+  },
+  "requiredFeatures": [
+    "notation-v1"
+  ],
+  "reviewNote": "Na Batucada 창작 기본 예제(CC0). Caixa의 주법을 4마디로 익힌다. 특정 커뮤니티의 곡·악보를 옮기지 않았다.",
+  "title": "기본 예제 · Caixa",
+  "tracks": [
+    {
+      "id": "1325CECA-2E80-546B-AC67-5EC6A8393EB8",
+      "name": "Caixa",
+      "notationNote": "1·2마디는 기보 읽기: 4분·8분음표, 쉼표, 빔, 붙임줄(다음 음표는 다시 치지 않는다), 8분 셋잇단. 3·4마디는 16분음표를 이어 치며 강세를 3+3+2로 놓는 삼바 그루브. 괄호 머리=아주 작게 치는 약타(고스트), z=버즈 롤로 다음 강세까지 끌고 간다.",
+      "notes": [
+        {
+          "beat": 0.0,
+          "id": "7C77A111-88C9-5E57-80CB-205D4BE222A4",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 1.0,
+          "id": "849BA8AC-73FA-5329-A6D4-B5C63AD9FCA5",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 1.5,
+          "id": "902568B4-E1B7-5D4E-8056-F21859BF0251",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 3.0,
+          "id": "0F0BED8B-8955-559C-8E5A-BD31407A9E08",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 5.0,
+          "id": "88E121DD-372C-57E7-95F6-6526279502A5",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 5.333333333333333,
+          "id": "38B392D6-F069-57A8-819A-BE4B6D4DFD0E",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 5.666666666666667,
+          "id": "57D3718B-5D38-505F-963A-7DCFF1ED5A2E",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 8.0,
+          "id": "3D10F361-05CF-5A58-A905-BEF7BF30F67A",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 8.25,
+          "expression": {
+            "isGhost": true
+          },
+          "id": "CE041377-35E9-5B0E-AD1C-B825B0DDE29C",
+          "isAccent": false,
+          "velocity": 0.35
+        },
+        {
+          "beat": 8.5,
+          "id": "1AC4B507-A1E1-5725-951C-4C532612EA7E",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 8.75,
+          "id": "5DF3B286-41DF-5761-815B-28BB60673D24",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 9.0,
+          "expression": {
+            "isGhost": true
+          },
+          "id": "427857BA-F241-50FE-A699-3E5FC0343FD5",
+          "isAccent": false,
+          "velocity": 0.35
+        },
+        {
+          "beat": 9.25,
+          "id": "13C5B280-FE3B-504D-888E-183D5FFF20ED",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 9.5,
+          "id": "AF361D3C-0874-5F93-85F7-9487C0F32588",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 9.75,
+          "id": "49EB1D19-BE48-50F9-96B3-1F4F3AC83BC1",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 10.0,
+          "id": "D9B59669-C889-55EA-AA8F-2C0EEE8BE88C",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 10.25,
+          "expression": {
+            "isGhost": true
+          },
+          "id": "137A9576-EADD-53C6-862D-37FFF842CA53",
+          "isAccent": false,
+          "velocity": 0.35
+        },
+        {
+          "beat": 10.5,
+          "id": "A48616A0-78A3-5285-BFF9-DA782FC31693",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 10.75,
+          "id": "F7FA1619-B2DD-5D2B-864B-ADFFAADEB976",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 11.0,
+          "expression": {
+            "isGhost": true
+          },
+          "id": "B882A554-8B22-5699-9355-A1C04AC4F7CA",
+          "isAccent": false,
+          "velocity": 0.35
+        },
+        {
+          "beat": 11.25,
+          "id": "3020A1CC-7D28-559F-BAED-6FB6ED380D74",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 11.5,
+          "id": "7BA06494-39C3-5989-B626-8E1D5448B6E6",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 11.75,
+          "id": "51382CC7-CAF0-53B1-AFBC-AEE1A24F3D5E",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 12.0,
+          "id": "9C8973DB-3AEE-52C9-81BE-7F6D6453ECB5",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 12.25,
+          "expression": {
+            "isGhost": true
+          },
+          "id": "1E9A52C0-A96A-57D2-9ED4-2995FA6D3EC3",
+          "isAccent": false,
+          "velocity": 0.35
+        },
+        {
+          "beat": 12.5,
+          "id": "15BA6BAE-1ECA-5DE7-B687-FDDFCF6BAF19",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 12.75,
+          "id": "D148CCAF-7D21-5178-B395-20DC317A7376",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 13.0,
+          "expression": {
+            "isGhost": true
+          },
+          "id": "C8C26CC9-07F9-5AFE-A82A-DBCE038EDEC8",
+          "isAccent": false,
+          "velocity": 0.35
+        },
+        {
+          "beat": 13.25,
+          "id": "4137E23E-6AA1-58F4-8DEC-6201636DEA2F",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 13.5,
+          "id": "717D902F-43A5-583A-B8A3-74964D4FC02B",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 13.75,
+          "id": "0BDAA902-2932-5735-B152-BAC7B09B53E4",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 14.0,
+          "expression": {
+            "durationBeats": 1.5,
+            "roll": "buzz"
+          },
+          "id": "E3DC9847-C361-5F5B-AC21-47529310C37C",
+          "isAccent": true,
+          "velocity": 1.0
+        },
+        {
+          "beat": 15.5,
+          "id": "CF99B753-DA13-5DF9-8411-6DC726255C4A",
+          "isAccent": true,
+          "velocity": 1.0
+        }
+      ],
+      "sound": "caixa"
+    }
+  ]
+}

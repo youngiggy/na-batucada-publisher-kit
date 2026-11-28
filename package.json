@@ -1,0 +1,22 @@
+{
+  "name": "na-batucada-catalog-kit",
+  "version": "0.1.0",
+  "description": "Na Batucada 팀 악보 저장소(목록 catalog.json + 악보·원본 파일)를 만들고 올리는 도구 묶음. Tools to build and host a team score library for the Na Batucada app.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "init": "node tools/init.mjs",
+    "build": "node tools/build.mjs",
+    "verify": "node tools/verify.mjs",
+    "validate": "node tools/validate.mjs",
+    "check-live": "node tools/check-live.mjs",
+    "test": "node --test tools/*.test.mjs locked-worker/src/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.154.0"
+  }
+}

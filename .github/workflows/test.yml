@@ -1,0 +1,27 @@
+# 이 묶음만으로 시험이 도는지 Node 20·22·24에서 확인한다(package.json의 engines: >=20).
+# 설치할 패키지가 없으므로 npm install 없이 돈다. 번호 잠금 서버 배포(wrangler)는 시험하지 않는다.
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --version
+      - run: node --test tools/*.test.mjs locked-worker/src/*.test.mjs
+      - run: node tools/leak-scan.mjs .
+      - name: 예제로 목록 만들기·검사
+        run: |
+          node tools/build.mjs example/release.json https://example.test/library/ output
+          node tools/verify.mjs output

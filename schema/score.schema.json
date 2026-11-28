@@ -1,0 +1,1231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Na Batucada PracticeScore versions 1–4",
+  "description": "Structural schema for raw Na Batucada score payloads (formatVersion 1–4). Readers ignore unknown keys, so a misspelled key is silently dropped — check key names against this schema. The app (and its score validator) additionally checks exact musical sums, identities, timing, references and file limits, so a file that passes this schema can still be rejected.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Score UUID (8-4-4-4-12 hexadecimal)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Display title."
+    },
+    "bpm": {
+      "type": "number",
+      "minimum": 40,
+      "maximum": 200,
+      "description": "Tempo in quarter notes per minute, also for 6/8 and 12/8 (12/8 at 180 = dotted quarter 120). With timingSections this equals the first section's bpm."
+    },
+    "beatsPerBar": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 12,
+      "description": "Bar length in quarter notes. 4/4→4, 3/4→3, 2/4→2, 6/8→3, 12/8→6. Bars that are not a whole number of quarters (7/8, 9/8) are rejected."
+    },
+    "barCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "description": "Number of played bars after expanding repeats."
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/track"
+      },
+      "minItems": 1,
+      "maxItems": 16,
+      "description": "Parts. A part that only rests keeps an empty notes array."
+    },
+    "reviewNote": {
+      "type": "string",
+      "maxLength": 4000,
+      "description": "Free-text note for people (e.g. what still needs checking against the source)."
+    },
+    "isReviewed": {
+      "type": "boolean",
+      "description": "true only after a person compared the score with its source. false shows a 'transcription draft' label."
+    },
+    "createdAt": {
+      "type": "number",
+      "description": "Seconds since 2001-01-01T00:00:00Z (Foundation JSONEncoder default). 0 is allowed."
+    },
+    "isProtected": {
+      "type": "boolean",
+      "description": "Edit lock set by the app for downloaded catalog scores. Authors normally omit it."
+    },
+    "formatVersion": {
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "description": "Music interpretation version. 1: hit positions and accents. 2: + note expression and notatedMeter. 3: + timingSections. 4: + authored notation (notation required). When present, 1 must not use notatedMeter or expression and 1–2 must not use timingSections. When omitted, a legacy payload is interpreted from its known fields."
+    },
+    "requiredFeatures": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "notation-v1",
+          "timing-sections-v1",
+          "note-expression-v1",
+          "circle-x-notehead-v1",
+          "printed-bar-repeats-v1",
+          "agogo-sound-v1",
+          "inverted-triangle-notehead-v1"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 16,
+      "description": "Capabilities a reader must understand. A reader that does not know one rejects the whole score with guidance. For circle-x-notehead-v1, inverted-triangle-notehead-v1, agogo-sound-v1 and printed-bar-repeats-v1, declaration and use must match exactly (both directions)."
+    },
+    "notatedMeter": {
+      "$ref": "#/$defs/meter",
+      "description": "Printed time signature. numerator × 4 ÷ denominator must equal beatsPerBar. Clicks and count-in follow it (6/8 and 12/8 count dotted quarters)."
+    },
+    "timingSections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      },
+      "minItems": 1,
+      "maxItems": 32,
+      "description": "Consecutive bar ranges from bar 0 with their own meter and tempo. Section barCounts add up to the top-level barCount; the first section matches the top-level meter and bpm. Beats keep counting from the score start using each bar's real length."
+    },
+    "notation": {
+      "$ref": "#/$defs/notation",
+      "description": "Authored notation (formatVersion 4). Sound and scoring still come from tracks[].notes; notation is display only."
+    },
+    "printedRepeats": {
+      "$ref": "#/$defs/printedRepeats",
+      "description": "Printed repeat form mapped to the expanded playback (requires printed-bar-repeats-v1 and formatVersion 4)."
+    },
+    "ext": {
+      "type": "object",
+      "description": "Extension data for newer apps. Older apps ignore it; newer apps keep it unchanged on save and export. Put new information only here, with a fallback in the existing fields. Top-level ext.attribution (SPEC 8.6) names the rights holders: optional strings composer, arranger, source, copyright, license, url (https only, up to 500 characters) and note, each 1-200 characters after trimming. license is one of CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, CC-BY-NC-4.0, permission-granted (state the basis in note), private-use, all-rights-reserved; absent means unknown. Copy only what the source prints; never invent. Readers drop malformed attribution fields and never reject the score for them. It does not prove permission."
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "bpm",
+    "beatsPerBar",
+    "barCount",
+    "tracks",
+    "reviewNote",
+    "isReviewed",
+    "createdAt"
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "meter": {
+      "type": "object",
+      "properties": {
+        "numerator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "denominator": {
+          "enum": [
+            2,
+            4,
+            8,
+            16
+          ]
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "description": "Printed time signature."
+    },
+    "rational": {
+      "type": "object",
+      "properties": {
+        "numerator": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ]
+    },
+    "expression": {
+      "type": "object",
+      "properties": {
+        "roll": {
+          "enum": [
+            "buzz"
+          ],
+          "description": "Buzz roll (z or slash on the stem). Requires durationBeats."
+        },
+        "durationBeats": {
+          "type": "number",
+          "description": "Roll length in quarter notes, at least 0.015625 (1/64). Onset + length must not pass the next note of the part or the end of the score."
+        },
+        "hand": {
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Sticking printed as R or L."
+        },
+        "head": {
+          "enum": [
+            "normal",
+            "cross",
+            "doubleHead",
+            "circleX",
+            "invertedTriangle"
+          ],
+          "description": "Notehead shape. cross = X. doubleHead = stacked heads (scoring deferred). circleX requires circle-x-notehead-v1; invertedTriangle requires inverted-triangle-notehead-v1. Shape never implies a technique or sound."
+        },
+        "staffPosition": {
+          "enum": [
+            "upper",
+            "lower"
+          ],
+          "description": "Upper or lower line of a two-line instrument. For agogo it selects the high (upper, default) or low (lower) bell."
+        },
+        "auxiliary": {
+          "enum": [
+            "beforeUnresolved",
+            "afterUnresolved"
+          ],
+          "description": "An unresolved auxiliary mark printed before or after the note (scoring deferred)."
+        },
+        "isGhost": {
+          "type": "boolean",
+          "description": "Bracketed ghost note."
+        },
+        "sourceMark": {
+          "type": "string",
+          "description": "Short description of a printed mark whose meaning is unknown. Do not invent a meaning."
+        },
+        "surdoTechnique": {
+          "enum": [
+            "harmonics",
+            "muffle"
+          ],
+          "description": "Surdo technique: harmonics (overtone emphasis) or muffle (fundamental emphasis). Kept by both apps since 1.0.0."
+        },
+        "ext": {
+          "type": "object",
+          "description": "Extension data for newer apps. Older apps ignore it; newer apps keep it unchanged on save and export. Put new information only here, with a fallback in the existing fields."
+        }
+      },
+      "required": [],
+      "description": "Written evidence only. Omit what the source does not show; nothing here is inferred from other marks."
+    },
+    "note": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "beat": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Onset in quarter notes from the start of the score (not from the bar start). Must be below barCount × beatsPerBar (or the section total) and unique within the track. Triplet positions are decimals such as 0.333333."
+        },
+        "velocity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Loudness 0–1. Convention: normal 0.75, accent 1, ghost 0.35."
+        },
+        "isAccent": {
+          "type": "boolean",
+          "description": "Accent mark (> or ^) printed on the note."
+        },
+        "expression": {
+          "$ref": "#/$defs/expression"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Extension data for newer apps. Older apps ignore it; newer apps keep it unchanged on save and export. Put new information only here, with a fallback in the existing fields."
+        }
+      },
+      "required": [
+        "id",
+        "beat",
+        "velocity",
+        "isAccent"
+      ]
+    },
+    "track": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Instrument name as printed. Keep the original name even when the sound is a substitute."
+        },
+        "sound": {
+          "enum": [
+            "repique",
+            "caixa",
+            "timbau",
+            "marcacao",
+            "fundo",
+            "agogo"
+          ],
+          "description": "Playback sound. Instruments without their own sound use the closest one (e.g. tamborim → caixa). agogo requires agogo-sound-v1."
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/note"
+          },
+          "minItems": 0,
+          "maxItems": 8192,
+          "description": "Struck notes in any order. Rests are not listed; continuation notes of ties are not listed."
+        },
+        "notationNote": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Free-text note about this part's notation."
+        },
+        "surdoVoice": {
+          "enum": [
+            "first",
+            "second",
+            "bookPositions"
+          ],
+          "description": "Which surdo this part is: first, second, or bookPositions (upper/lower notes of a method book). Kept by both apps since 1.0.0."
+        },
+        "ext": {
+          "type": "object",
+          "description": "Extension data for newer apps. Older apps ignore it; newer apps keep it unchanged on save and export. Put new information only here, with a fallback in the existing fields."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "sound",
+        "notes"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "properties": {
+        "startBar": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "barCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "notatedMeter": {
+          "$ref": "#/$defs/meter"
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "startBar",
+        "barCount",
+        "notatedMeter",
+        "bpm"
+      ],
+      "description": "One timing section; startBar counts from 0."
+    },
+    "tuplet": {
+      "type": "object",
+      "properties": {
+        "groupID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "actual": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9
+        },
+        "normal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "groupID",
+        "actual",
+        "normal"
+      ]
+    },
+    "element": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "kind": {
+          "enum": [
+            "note",
+            "rest"
+          ]
+        },
+        "onset": {
+          "$ref": "#/$defs/rational"
+        },
+        "duration": {
+          "$ref": "#/$defs/rational"
+        },
+        "value": {
+          "enum": [
+            "whole",
+            "half",
+            "quarter",
+            "eighth",
+            "sixteenth",
+            "thirtySecond",
+            "sixtyFourth"
+          ]
+        },
+        "dots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "tuplet": {
+          "$ref": "#/$defs/tuplet"
+        },
+        "beamGroup": {
+          "$ref": "#/$defs/uuid"
+        },
+        "tieFrom": {
+          "$ref": "#/$defs/uuid"
+        },
+        "noteID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "isMeasureRest": {
+          "type": "boolean",
+          "description": "True means a whole-rest glyph whose duration equals the actual complete bar, including non-4/4 meters."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "onset",
+        "duration",
+        "value",
+        "dots"
+      ]
+    },
+    "measure": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "barIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "meter": {
+          "$ref": "#/$defs/meter"
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 200
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element"
+          },
+          "minItems": 1,
+          "maxItems": 32768
+        }
+      },
+      "required": [
+        "id",
+        "barIndex",
+        "meter",
+        "bpm",
+        "elements"
+      ]
+    },
+    "part": {
+      "type": "object",
+      "properties": {
+        "trackID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "measures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measure"
+          },
+          "minItems": 1,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "trackID",
+        "measures"
+      ]
+    },
+    "notation": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "source": {
+          "enum": [
+            "authored",
+            "onsetAdapter"
+          ]
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "version",
+        "source",
+        "parts"
+      ]
+    },
+    "printedRepeatSource": {
+      "type": "object",
+      "properties": {
+        "bpm": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 200
+        },
+        "beatsPerBar": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 12
+        },
+        "barCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "notatedMeter": {
+          "$ref": "#/$defs/meter"
+        },
+        "timingSections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/section"
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "requiredFeatures": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "notation-v1",
+              "timing-sections-v1",
+              "note-expression-v1",
+              "circle-x-notehead-v1",
+              "agogo-sound-v1",
+              "inverted-triangle-notehead-v1"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "contains": {
+            "const": "notation-v1"
+          }
+        },
+        "notation": {
+          "$ref": "#/$defs/notation"
+        }
+      },
+      "required": [
+        "bpm",
+        "beatsPerBar",
+        "barCount",
+        "tracks",
+        "requiredFeatures",
+        "notation"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "notation": {
+              "properties": {
+                "source": {
+                  "const": "authored"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "printedRepeatMark": {
+      "type": "object",
+      "properties": {
+        "startBar": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "endBarExclusive": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "kind": {
+          "enum": [
+            "barline",
+            "text"
+          ]
+        },
+        "rawText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "indicatedNumber": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 1000
+        },
+        "countMeaning": {
+          "enum": [
+            "unspecified",
+            "unconfirmed",
+            "explicitTotalPasses"
+          ]
+        }
+      },
+      "required": [
+        "startBar",
+        "endBarExclusive",
+        "kind",
+        "countMeaning"
+      ],
+      "additionalProperties": false
+    },
+    "printedRepeatPlan": {
+      "type": "object",
+      "properties": {
+        "startBar": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "endBarExclusive": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "totalPasses": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16
+        },
+        "countBasis": {
+          "enum": [
+            "explicitTotalPasses",
+            "practiceArrangement"
+          ]
+        },
+        "countEvidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "startBar",
+        "endBarExclusive",
+        "totalPasses",
+        "countBasis",
+        "countEvidence"
+      ],
+      "additionalProperties": false
+    },
+    "printedRepeatBarVisit": {
+      "type": "object",
+      "properties": {
+        "playbackBarIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "printedBarIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "visit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        }
+      },
+      "required": [
+        "playbackBarIndex",
+        "printedBarIndex",
+        "visit"
+      ],
+      "additionalProperties": false
+    },
+    "printedRepeatElementVisit": {
+      "type": "object",
+      "properties": {
+        "playbackBarIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "printedBarIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "visit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "printedTrackID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "playbackTrackID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "printedMeasureID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "playbackMeasureID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "printedElementID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "playbackElementID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "printedNoteID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "playbackNoteID": {
+          "$ref": "#/$defs/uuid"
+        },
+        "playbackOnset": {
+          "$ref": "#/$defs/rational"
+        }
+      },
+      "required": [
+        "playbackBarIndex",
+        "printedBarIndex",
+        "visit",
+        "printedTrackID",
+        "playbackTrackID",
+        "printedMeasureID",
+        "playbackMeasureID",
+        "printedElementID",
+        "playbackElementID",
+        "playbackOnset"
+      ],
+      "additionalProperties": false
+    },
+    "printedRepeats": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "identitySeed": {
+          "$ref": "#/$defs/uuid"
+        },
+        "source": {
+          "$ref": "#/$defs/printedRepeatSource"
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/printedRepeatMark"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "plan": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/printedRepeatPlan"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "bars": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/printedRepeatBarVisit"
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/printedRepeatElementVisit"
+          },
+          "minItems": 1,
+          "maxItems": 32768
+        }
+      },
+      "required": [
+        "version",
+        "identitySeed",
+        "source",
+        "marks",
+        "plan",
+        "bars",
+        "elements"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "formatVersion"
+        ],
+        "properties": {
+          "formatVersion": {
+            "const": 4
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "notation"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tracks": {
+            "contains": {
+              "properties": {
+                "notes": {
+                  "contains": {
+                    "properties": {
+                      "expression": {
+                        "properties": {
+                          "head": {
+                            "const": "circleX"
+                          }
+                        },
+                        "required": [
+                          "head"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "expression"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "notes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "tracks"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requiredFeatures": {
+            "contains": {
+              "const": "circle-x-notehead-v1"
+            }
+          }
+        },
+        "required": [
+          "requiredFeatures"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "requiredFeatures": {
+            "contains": {
+              "const": "circle-x-notehead-v1"
+            }
+          }
+        },
+        "required": [
+          "requiredFeatures"
+        ]
+      },
+      "then": {
+        "properties": {
+          "tracks": {
+            "contains": {
+              "properties": {
+                "notes": {
+                  "contains": {
+                    "properties": {
+                      "expression": {
+                        "properties": {
+                          "head": {
+                            "const": "circleX"
+                          }
+                        },
+                        "required": [
+                          "head"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "expression"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "notes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "tracks"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "printedRepeats"
+        ]
+      },
+      "then": {
+        "required": [
+          "formatVersion",
+          "notation",
+          "requiredFeatures"
+        ],
+        "properties": {
+          "formatVersion": {
+            "const": 4
+          },
+          "requiredFeatures": {
+            "contains": {
+              "const": "printed-bar-repeats-v1"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "requiredFeatures"
+        ],
+        "properties": {
+          "requiredFeatures": {
+            "contains": {
+              "const": "printed-bar-repeats-v1"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "printedRepeats"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tracks": {
+            "contains": {
+              "properties": {
+                "sound": {
+                  "const": "agogo"
+                }
+              },
+              "required": [
+                "sound"
+              ]
+            }
+          }
+        },
+        "required": [
+          "tracks"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requiredFeatures": {
+            "contains": {
+              "const": "agogo-sound-v1"
+            }
+          }
+        },
+        "required": [
+          "requiredFeatures"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "requiredFeatures": {
+            "contains": {
+              "const": "agogo-sound-v1"
+            }
+          }
+        },
+        "required": [
+          "requiredFeatures"
+        ]
+      },
+      "then": {
+        "properties": {
+          "tracks": {
+            "contains": {
+              "properties": {
+                "sound": {
+                  "const": "agogo"
+                }
+              },
+              "required": [
+                "sound"
+              ]
+            }
+          }
+        },
+        "required": [
+          "tracks"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tracks": {
+            "contains": {
+              "properties": {
+                "notes": {
+                  "contains": {
+                    "properties": {
+                      "expression": {
+                        "properties": {
+                          "head": {
+                            "const": "invertedTriangle"
+                          }
+                        },
+                        "required": [
+                          "head"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "expression"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "notes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "tracks"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requiredFeatures": {
+            "contains": {
+              "const": "inverted-triangle-notehead-v1"
+            }
+          }
+        },
+        "required": [
+          "requiredFeatures"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "requiredFeatures": {
+            "contains": {
+              "const": "inverted-triangle-notehead-v1"
+            }
+          }
+        },
+        "required": [
+          "requiredFeatures"
+        ]
+      },
+      "then": {
+        "properties": {
+          "tracks": {
+            "contains": {
+              "properties": {
+                "notes": {
+                  "contains": {
+                    "properties": {
+                      "expression": {
+                        "properties": {
+                          "head": {
+                            "const": "invertedTriangle"
+                          }
+                        },
+                        "required": [
+                          "head"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "expression"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "notes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "tracks"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "formatVersion"
+        ],
+        "properties": {
+          "formatVersion": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "notatedMeter"
+              ]
+            }
+          },
+          {
+            "not": {
+              "properties": {
+                "tracks": {
+                  "contains": {
+                    "properties": {
+                      "notes": {
+                        "contains": {
+                          "required": [
+                            "expression"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "notes"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "tracks"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "formatVersion"
+        ],
+        "properties": {
+          "formatVersion": {
+            "enum": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "timingSections"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# 설치한 도구
+node_modules/
+
+# 도구가 만든 결과 폴더. 올릴 곳에 복사해서 쓰고, 이 묶음 저장소에는 커밋하지 않는다.
+/output/
+/output.*/
+
+# 비밀값과 개인 자료. 어떤 이유로도 커밋하지 않는다.
+.dev.vars
+.env
+.env.*
+.wrangler/
+/private/
+/my-team/
+*.secret

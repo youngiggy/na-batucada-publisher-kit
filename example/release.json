@@ -1,0 +1,34 @@
+{
+  "visibility": "public",
+  "rightsAcknowledged": true,
+  "publisher": {
+    "name": "예제 팀 (Example Team)"
+  },
+  "collections": [
+    {
+      "repertoire": "Na Batucada 기본 예제",
+      "version": "악기별 4마디",
+      "attribution": {"copyright": "Na Batucada 창작 예제", "license": "CC0-1.0", "note": "저작권 표기와 CC0 1.0 전문은 example/LICENSE, 파일별 표기는 example/RIGHTS.md"},
+      "scores": [
+        {"id": "00000000-0000-0000-0000-000000000105", "title": "기본 예제 · Repique", "file": "scores/basic-repique-v4.json"},
+        {"id": "00000000-0000-0000-0000-000000000106", "title": "기본 예제 · Caixa", "file": "scores/basic-caixa-v4.json"}
+      ]
+    },
+    {
+      "repertoire": "Rua em Festa",
+      "version": "6파트 합주 예제",
+      "attribution": {"copyright": "Na Batucada 창작 예제", "license": "CC0-1.0", "note": "저작권 표기와 CC0 1.0 전문은 example/LICENSE, 파일별 표기는 example/RIGHTS.md"},
+      "scores": [
+        {
+          "id": "00000000-0000-0000-0000-000000000102",
+          "title": "Rua em Festa · 창작 바투카다",
+          "file": "scores/rua-em-festa-v4.json",
+          "sourceEntryIDs": ["00000000-0000-0000-0000-000000000111"]
+        }
+      ],
+      "sources": [
+        {"id": "00000000-0000-0000-0000-000000000111", "title": "Rua em Festa · 원본 악보 r3", "file": "sources/rua-em-festa-source.png"}
+      ]
+    }
+  ]
+}

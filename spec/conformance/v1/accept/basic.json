@@ -1,0 +1,69 @@
+{
+  "id": "00000000-0000-0000-0000-000000000001",
+  "title": "Na Batucada · open pulse",
+  "bpm": 100,
+  "beatsPerBar": 4,
+  "barCount": 2,
+  "tracks": [
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "name": "Caixa",
+      "sound": "caixa",
+      "notes": [
+        {
+          "id": "00000000-0000-0000-0000-00000000000a",
+          "beat": 0,
+          "velocity": 0.75,
+          "isAccent": true
+        },
+        {
+          "id": "00000000-0000-0000-0000-00000000000b",
+          "beat": 1,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0000-00000000000c",
+          "beat": 2,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0000-00000000000d",
+          "beat": 3,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0000-00000000000e",
+          "beat": 4,
+          "velocity": 0.75,
+          "isAccent": true
+        },
+        {
+          "id": "00000000-0000-0000-0000-00000000000f",
+          "beat": 5,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000010",
+          "beat": 6,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000011",
+          "beat": 7,
+          "velocity": 0.75,
+          "isAccent": false
+        }
+      ]
+    }
+  ],
+  "reviewNote": "Synthetic original exercise. CC0.",
+  "isReviewed": true,
+  "isProtected": false,
+  "createdAt": 0,
+  "formatVersion": 1
+}

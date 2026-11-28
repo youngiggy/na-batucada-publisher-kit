@@ -1,0 +1,168 @@
+{
+  "barCount": 2,
+  "beatsPerBar": 4,
+  "bpm": 90,
+  "createdAt": 815784206.092358,
+  "formatVersion": 4,
+  "id": "0C42AED0-448D-4942-8C31-CEA68EE71F65",
+  "isProtected": false,
+  "isReviewed": true,
+  "notatedMeter": {
+    "denominator": 4,
+    "numerator": 4
+  },
+  "notation": {
+    "parts": [
+      {
+        "measures": [
+          {
+            "barIndex": 0,
+            "bpm": 90,
+            "elements": [
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "id": "382839E3-6CBF-44EE-B8CE-318012B86D62",
+                "kind": "note",
+                "noteID": "382839E3-6CBF-44EE-B8CE-318012B86D62",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 0
+                },
+                "value": "quarter"
+              },
+              {
+                "beamGroup": "E1345C0C-696F-4B45-80AB-F9128AF8FC19",
+                "dots": 0,
+                "duration": {
+                  "denominator": 2,
+                  "numerator": 1
+                },
+                "id": "98B942E1-2428-45A4-BAB4-5789F0C13F2C",
+                "kind": "note",
+                "noteID": "98B942E1-2428-45A4-BAB4-5789F0C13F2C",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "value": "eighth"
+              },
+              {
+                "beamGroup": "E1345C0C-696F-4B45-80AB-F9128AF8FC19",
+                "dots": 0,
+                "duration": {
+                  "denominator": 2,
+                  "numerator": 1
+                },
+                "id": "0B5739C6-FD04-4D7A-896A-CFB6E18246B1",
+                "kind": "note",
+                "noteID": "0B5739C6-FD04-4D7A-896A-CFB6E18246B1",
+                "onset": {
+                  "denominator": 2,
+                  "numerator": 3
+                },
+                "value": "eighth"
+              },
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "id": "12093BF7-47CE-4CB8-8325-6304BA2E74DF",
+                "kind": "rest",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "value": "quarter"
+              },
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 1
+                },
+                "id": "8B65EF07-1CDB-401A-ACFD-614DC42D7B35",
+                "kind": "note",
+                "noteID": "8B65EF07-1CDB-401A-ACFD-614DC42D7B35",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 3
+                },
+                "value": "quarter"
+              }
+            ],
+            "id": "B0426B55-5578-4BF9-B1EB-7791701356C6",
+            "meter": {
+              "denominator": 4,
+              "numerator": 4
+            }
+          }
+        ],
+        "trackID": "9C379364-A097-4C53-ADA2-208B2DA50778"
+      }
+    ],
+    "source": "authored",
+    "version": 1
+  },
+  "requiredFeatures": [
+    "notation-v1"
+  ],
+  "reviewNote": "기보 기능을 익히는 창작 예제입니다. 붙임줄의 다음 음표는 다시 치지 않습니다.",
+  "title": "기보 예제 · 쉼표와 붙임줄",
+  "tracks": [
+    {
+      "id": "9C379364-A097-4C53-ADA2-208B2DA50778",
+      "name": "Caixa",
+      "notes": [
+        {
+          "beat": 0,
+          "id": "382839E3-6CBF-44EE-B8CE-318012B86D62",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 1,
+          "id": "98B942E1-2428-45A4-BAB4-5789F0C13F2C",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 1.5,
+          "id": "0B5739C6-FD04-4D7A-896A-CFB6E18246B1",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 3,
+          "id": "8B65EF07-1CDB-401A-ACFD-614DC42D7B35",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 5,
+          "id": "2C923801-D30A-4D6B-886F-B5762E9BF020",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 5.333333333333333,
+          "id": "C220103C-AAA0-49F0-A9AB-4E7FF795503E",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 5.666666666666667,
+          "id": "60CFAD09-1E10-4172-80D0-C8FDFD9F0D6E",
+          "isAccent": false,
+          "velocity": 0.75
+        }
+      ],
+      "sound": "caixa"
+    }
+  ]
+}

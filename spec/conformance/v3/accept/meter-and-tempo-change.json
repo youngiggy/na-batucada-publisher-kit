@@ -1,0 +1,114 @@
+{
+  "id": "00000000-0000-0000-0000-000000000001",
+  "title": "박자·템포가 바뀌는 곡",
+  "bpm": 100,
+  "beatsPerBar": 4,
+  "barCount": 4,
+  "tracks": [
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "name": "Caixa",
+      "sound": "caixa",
+      "notes": [
+        {
+          "id": "00000000-0000-0000-0001-000000000001",
+          "beat": 0,
+          "velocity": 0.75,
+          "isAccent": true
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000002",
+          "beat": 2,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000003",
+          "beat": 4,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000004",
+          "beat": 6,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000005",
+          "beat": 8,
+          "velocity": 0.75,
+          "isAccent": true
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000006",
+          "beat": 9,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000007",
+          "beat": 10,
+          "velocity": 0.75,
+          "isAccent": true
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000008",
+          "beat": 11.5,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000009",
+          "beat": 13,
+          "velocity": 0.75,
+          "isAccent": false
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000010",
+          "beat": 14.5,
+          "velocity": 0.75,
+          "isAccent": false
+        }
+      ]
+    }
+  ],
+  "reviewNote": "Synthetic original exercise. CC0.",
+  "isReviewed": true,
+  "isProtected": false,
+  "createdAt": 0,
+  "formatVersion": 3,
+  "notatedMeter": {
+    "numerator": 4,
+    "denominator": 4
+  },
+  "timingSections": [
+    {
+      "startBar": 0,
+      "barCount": 2,
+      "notatedMeter": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "bpm": 100
+    },
+    {
+      "startBar": 2,
+      "barCount": 1,
+      "notatedMeter": {
+        "numerator": 2,
+        "denominator": 4
+      },
+      "bpm": 80
+    },
+    {
+      "startBar": 3,
+      "barCount": 1,
+      "notatedMeter": {
+        "numerator": 12,
+        "denominator": 8
+      },
+      "bpm": 180
+    }
+  ]
+}

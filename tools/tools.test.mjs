@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {mkdtemp, readFile, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash, randomUUID} from 'node:crypto';
 import {validate} from './schema-lite.mjs';
@@ -376,6 +377,17 @@ test('check-live 명령줄: 잘못된 옵션이면 사용법과 함께 종료 �
 test('묶음 안에 공개하면 안 되는 모양(계정 id·주소·비공개 폴더·이름 등)이 없다', async () => {
   const {findings} = await scan(kit);
   assert.deepEqual(findings, []);
+});
+
+test('누출 검사는 한 글자만 반복한 자리표시 지문은 건너뛰고, 같은 파일의 진짜 같은 값은 잡는다', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'leak-'));
+  await writeFile(join(dir, 'a.json'), JSON.stringify({sha256: 'a'.repeat(64)}));
+  assert.deepEqual((await scan(dir)).findings, []);
+  await writeFile(join(dir, 'b.json'), JSON.stringify({x: 'c'.repeat(64), y: '3f'.repeat(32)}));
+  const {findings} = await scan(dir);
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].file, 'b.json');
+  assert.equal(findings[0].sample, '3f'.repeat(20));
 });
 
 test('예제 사본은 앱 내장 예제와 reviewNote 한 문장만 다르다는 것이 README에 적혀 있다', async () => {

@@ -1,0 +1,523 @@
+{
+  "barCount": 4,
+  "beatsPerBar": 4,
+  "bpm": 90,
+  "createdAt": 815184000,
+  "formatVersion": 4,
+  "id": "9DAB571D-C5B2-878D-BDC7-7AD9A94EC9D3",
+  "isProtected": false,
+  "isReviewed": false,
+  "notatedMeter": {
+    "denominator": 4,
+    "numerator": 4
+  },
+  "notation": {
+    "parts": [
+      {
+        "measures": [
+          {
+            "barIndex": 0,
+            "bpm": 90,
+            "elements": [
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "id": "0FD70548-3BB3-8F01-AF4C-D9C18998F6DF",
+                "kind": "note",
+                "noteID": "BE54B6B3-0B18-8E8B-AB41-2308FC40021E",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 0
+                },
+                "value": "half"
+              },
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "id": "571D71DD-FC96-8E08-9499-7AC5EBBE1701",
+                "kind": "rest",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "value": "half"
+              }
+            ],
+            "id": "6A2B4EB1-9DFA-876D-A95C-9076ACE38666",
+            "meter": {
+              "denominator": 4,
+              "numerator": 4
+            }
+          },
+          {
+            "barIndex": 1,
+            "bpm": 90,
+            "elements": [
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "id": "F3FB487B-8BCD-8244-9418-882977648CE7",
+                "kind": "note",
+                "noteID": "32AC4FEA-DFB1-87E3-82B5-3B73103E4D4A",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 0
+                },
+                "value": "half"
+              },
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "id": "DAD189C1-6EFD-8783-B777-3EFEE930C0D0",
+                "kind": "rest",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "value": "half"
+              }
+            ],
+            "id": "7D2CFDCA-4DA1-810D-955A-1C135C9E2B5A",
+            "meter": {
+              "denominator": 4,
+              "numerator": 4
+            }
+          },
+          {
+            "barIndex": 2,
+            "bpm": 90,
+            "elements": [
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "id": "06C4A697-FAF4-852C-8379-8DB7FF045703",
+                "kind": "note",
+                "noteID": "A2E687A8-AE62-8714-919E-7A0061EEB51A",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 0
+                },
+                "value": "half"
+              },
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "id": "90ED3B38-1A02-85B9-A9DF-9AEA16BBEDCF",
+                "kind": "rest",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "value": "half"
+              }
+            ],
+            "id": "A1B432BE-D65E-8F28-A056-ECB5C8B05DD7",
+            "meter": {
+              "denominator": 4,
+              "numerator": 4
+            }
+          },
+          {
+            "barIndex": 3,
+            "bpm": 90,
+            "elements": [
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "id": "9ADC59CC-3B69-8F93-9A3D-FC0AFF448AB7",
+                "kind": "note",
+                "noteID": "664C4BA1-5C97-861F-863F-33D4382E706F",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 0
+                },
+                "value": "half"
+              },
+              {
+                "dots": 0,
+                "duration": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "id": "36A6AC11-F1B6-87C8-BB43-EE1A0B489D74",
+                "kind": "rest",
+                "onset": {
+                  "denominator": 1,
+                  "numerator": 2
+                },
+                "value": "half"
+              }
+            ],
+            "id": "27F798C1-63FA-8EAB-B3DC-A93CD991174E",
+            "meter": {
+              "denominator": 4,
+              "numerator": 4
+            }
+          }
+        ],
+        "trackID": "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6"
+      }
+    ],
+    "source": "authored",
+    "version": 1
+  },
+  "printedRepeats": {
+    "bars": [
+      {
+        "playbackBarIndex": 0,
+        "printedBarIndex": 0,
+        "visit": 1
+      },
+      {
+        "playbackBarIndex": 1,
+        "printedBarIndex": 0,
+        "visit": 2
+      },
+      {
+        "playbackBarIndex": 2,
+        "printedBarIndex": 0,
+        "visit": 3
+      },
+      {
+        "playbackBarIndex": 3,
+        "printedBarIndex": 1,
+        "visit": 1
+      }
+    ],
+    "elements": [
+      {
+        "playbackBarIndex": 0,
+        "playbackElementID": "0FD70548-3BB3-8F01-AF4C-D9C18998F6DF",
+        "playbackMeasureID": "6A2B4EB1-9DFA-876D-A95C-9076ACE38666",
+        "playbackNoteID": "BE54B6B3-0B18-8E8B-AB41-2308FC40021E",
+        "playbackOnset": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "playbackTrackID": "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6",
+        "printedBarIndex": 0,
+        "printedElementID": "6696243C-74C2-5AF4-BB62-7B363CD2C1C0",
+        "printedMeasureID": "52BE7FFB-7883-5E0F-94FB-B0F649280BF3",
+        "printedNoteID": "C2F8131E-CC67-5B3C-8BB6-C99D9ABCACE4",
+        "printedTrackID": "5DCD5994-C881-5812-85BC-B76BF17E4053",
+        "visit": 1
+      },
+      {
+        "playbackBarIndex": 0,
+        "playbackElementID": "571D71DD-FC96-8E08-9499-7AC5EBBE1701",
+        "playbackMeasureID": "6A2B4EB1-9DFA-876D-A95C-9076ACE38666",
+        "playbackOnset": {
+          "denominator": 1,
+          "numerator": 2
+        },
+        "playbackTrackID": "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6",
+        "printedBarIndex": 0,
+        "printedElementID": "7416D8D8-1E6D-5621-B94E-22C9FB5AD62B",
+        "printedMeasureID": "52BE7FFB-7883-5E0F-94FB-B0F649280BF3",
+        "printedTrackID": "5DCD5994-C881-5812-85BC-B76BF17E4053",
+        "visit": 1
+      },
+      {
+        "playbackBarIndex": 1,
+        "playbackElementID": "F3FB487B-8BCD-8244-9418-882977648CE7",
+        "playbackMeasureID": "7D2CFDCA-4DA1-810D-955A-1C135C9E2B5A",
+        "playbackNoteID": "32AC4FEA-DFB1-87E3-82B5-3B73103E4D4A",
+        "playbackOnset": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "playbackTrackID": "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6",
+        "printedBarIndex": 0,
+        "printedElementID": "6696243C-74C2-5AF4-BB62-7B363CD2C1C0",
+        "printedMeasureID": "52BE7FFB-7883-5E0F-94FB-B0F649280BF3",
+        "printedNoteID": "C2F8131E-CC67-5B3C-8BB6-C99D9ABCACE4",
+        "printedTrackID": "5DCD5994-C881-5812-85BC-B76BF17E4053",
+        "visit": 2
+      },
+      {
+        "playbackBarIndex": 1,
+        "playbackElementID": "DAD189C1-6EFD-8783-B777-3EFEE930C0D0",
+        "playbackMeasureID": "7D2CFDCA-4DA1-810D-955A-1C135C9E2B5A",
+        "playbackOnset": {
+          "denominator": 1,
+          "numerator": 6
+        },
+        "playbackTrackID": "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6",
+        "printedBarIndex": 0,
+        "printedElementID": "7416D8D8-1E6D-5621-B94E-22C9FB5AD62B",
+        "printedMeasureID": "52BE7FFB-7883-5E0F-94FB-B0F649280BF3",
+        "printedTrackID": "5DCD5994-C881-5812-85BC-B76BF17E4053",
+        "visit": 2
+      },
+      {
+        "playbackBarIndex": 2,
+        "playbackElementID": "06C4A697-FAF4-852C-8379-8DB7FF045703",
+        "playbackMeasureID": "A1B432BE-D65E-8F28-A056-ECB5C8B05DD7",
+        "playbackNoteID": "A2E687A8-AE62-8714-919E-7A0061EEB51A",
+        "playbackOnset": {
+          "denominator": 1,
+          "numerator": 8
+        },
+        "playbackTrackID": "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6",
+        "printedBarIndex": 0,
+        "printedElementID": "6696243C-74C2-5AF4-BB62-7B363CD2C1C0",
+        "printedMeasureID": "52BE7FFB-7883-5E0F-94FB-B0F649280BF3",
+        "printedNoteID": "C2F8131E-CC67-5B3C-8BB6-C99D9ABCACE4",
+        "printedTrackID": "5DCD5994-C881-5812-85BC-B76BF17E4053",
+        "visit": 3
+      },
+      {
+        "playbackBarIndex": 2,
+        "playbackElementID": "90ED3B38-1A02-85B9-A9DF-9AEA16BBEDCF",
+        "playbackMeasureID": "A1B432BE-D65E-8F28-A056-ECB5C8B05DD7",
+        "playbackOnset": {
+          "denominator": 1,
+          "numerator": 10
+        },
+        "playbackTrackID": "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6",
+        "printedBarIndex": 0,
+        "printedElementID": "7416D8D8-1E6D-5621-B94E-22C9FB5AD62B",
+        "printedMeasureID": "52BE7FFB-7883-5E0F-94FB-B0F649280BF3",
+        "printedTrackID": "5DCD5994-C881-5812-85BC-B76BF17E4053",
+        "visit": 3
+      },
+      {
+        "playbackBarIndex": 3,
+        "playbackElementID": "9ADC59CC-3B69-8F93-9A3D-FC0AFF448AB7",
+        "playbackMeasureID": "27F798C1-63FA-8EAB-B3DC-A93CD991174E",
+        "playbackNoteID": "664C4BA1-5C97-861F-863F-33D4382E706F",
+        "playbackOnset": {
+          "denominator": 1,
+          "numerator": 12
+        },
+        "playbackTrackID": "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6",
+        "printedBarIndex": 1,
+        "printedElementID": "59220B28-92AA-5C12-8F12-5DEAF12ECC58",
+        "printedMeasureID": "2533EACE-569C-55EC-8355-B2CC9A7BF067",
+        "printedNoteID": "E73E63CE-3185-5FDA-B1A0-76D2AE85128E",
+        "printedTrackID": "5DCD5994-C881-5812-85BC-B76BF17E4053",
+        "visit": 1
+      },
+      {
+        "playbackBarIndex": 3,
+        "playbackElementID": "36A6AC11-F1B6-87C8-BB43-EE1A0B489D74",
+        "playbackMeasureID": "27F798C1-63FA-8EAB-B3DC-A93CD991174E",
+        "playbackOnset": {
+          "denominator": 1,
+          "numerator": 14
+        },
+        "playbackTrackID": "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6",
+        "printedBarIndex": 1,
+        "printedElementID": "2535964E-663D-595D-8C1C-EE7EF6A03FA4",
+        "printedMeasureID": "2533EACE-569C-55EC-8355-B2CC9A7BF067",
+        "printedTrackID": "5DCD5994-C881-5812-85BC-B76BF17E4053",
+        "visit": 1
+      }
+    ],
+    "identitySeed": "C0688A30-A2FC-5527-9610-53E207001CF4",
+    "marks": [
+      {
+        "countMeaning": "unconfirmed",
+        "endBarExclusive": 1,
+        "indicatedNumber": 3,
+        "kind": "barline",
+        "rawText": "X3",
+        "startBar": 0
+      }
+    ],
+    "plan": [
+      {
+        "countBasis": "practiceArrangement",
+        "countEvidence": "Public original exercise: explicitly chosen practice arrangement, not an interpretation of any private score.",
+        "endBarExclusive": 1,
+        "startBar": 0,
+        "totalPasses": 3
+      }
+    ],
+    "source": {
+      "barCount": 2,
+      "beatsPerBar": 4,
+      "bpm": 90,
+      "notatedMeter": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "notation": {
+        "parts": [
+          {
+            "measures": [
+              {
+                "barIndex": 0,
+                "bpm": 90,
+                "elements": [
+                  {
+                    "dots": 0,
+                    "duration": {
+                      "denominator": 1,
+                      "numerator": 2
+                    },
+                    "id": "6696243C-74C2-5AF4-BB62-7B363CD2C1C0",
+                    "kind": "note",
+                    "noteID": "C2F8131E-CC67-5B3C-8BB6-C99D9ABCACE4",
+                    "onset": {
+                      "denominator": 1,
+                      "numerator": 0
+                    },
+                    "value": "half"
+                  },
+                  {
+                    "dots": 0,
+                    "duration": {
+                      "denominator": 1,
+                      "numerator": 2
+                    },
+                    "id": "7416D8D8-1E6D-5621-B94E-22C9FB5AD62B",
+                    "kind": "rest",
+                    "onset": {
+                      "denominator": 1,
+                      "numerator": 2
+                    },
+                    "value": "half"
+                  }
+                ],
+                "id": "52BE7FFB-7883-5E0F-94FB-B0F649280BF3",
+                "meter": {
+                  "denominator": 4,
+                  "numerator": 4
+                }
+              },
+              {
+                "barIndex": 1,
+                "bpm": 90,
+                "elements": [
+                  {
+                    "dots": 0,
+                    "duration": {
+                      "denominator": 1,
+                      "numerator": 2
+                    },
+                    "id": "59220B28-92AA-5C12-8F12-5DEAF12ECC58",
+                    "kind": "note",
+                    "noteID": "E73E63CE-3185-5FDA-B1A0-76D2AE85128E",
+                    "onset": {
+                      "denominator": 1,
+                      "numerator": 0
+                    },
+                    "value": "half"
+                  },
+                  {
+                    "dots": 0,
+                    "duration": {
+                      "denominator": 1,
+                      "numerator": 2
+                    },
+                    "id": "2535964E-663D-595D-8C1C-EE7EF6A03FA4",
+                    "kind": "rest",
+                    "onset": {
+                      "denominator": 1,
+                      "numerator": 2
+                    },
+                    "value": "half"
+                  }
+                ],
+                "id": "2533EACE-569C-55EC-8355-B2CC9A7BF067",
+                "meter": {
+                  "denominator": 4,
+                  "numerator": 4
+                }
+              }
+            ],
+            "trackID": "5DCD5994-C881-5812-85BC-B76BF17E4053"
+          }
+        ],
+        "source": "authored",
+        "version": 1
+      },
+      "requiredFeatures": [
+        "notation-v1"
+      ],
+      "tracks": [
+        {
+          "id": "5DCD5994-C881-5812-85BC-B76BF17E4053",
+          "name": "Caixa",
+          "notes": [
+            {
+              "beat": 0,
+              "id": "C2F8131E-CC67-5B3C-8BB6-C99D9ABCACE4",
+              "isAccent": false,
+              "velocity": 0.75
+            },
+            {
+              "beat": 4,
+              "id": "E73E63CE-3185-5FDA-B1A0-76D2AE85128E",
+              "isAccent": true,
+              "velocity": 0.9
+            }
+          ],
+          "sound": "caixa"
+        }
+      ]
+    },
+    "version": 1
+  },
+  "requiredFeatures": [
+    "notation-v1",
+    "printed-bar-repeats-v1"
+  ],
+  "reviewNote": "Public original exercise for offline form tests. No community source.",
+  "title": "Public original exercise · A B",
+  "tracks": [
+    {
+      "id": "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6",
+      "name": "Caixa",
+      "notes": [
+        {
+          "beat": 0,
+          "id": "BE54B6B3-0B18-8E8B-AB41-2308FC40021E",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 4,
+          "id": "32AC4FEA-DFB1-87E3-82B5-3B73103E4D4A",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 8,
+          "id": "A2E687A8-AE62-8714-919E-7A0061EEB51A",
+          "isAccent": false,
+          "velocity": 0.75
+        },
+        {
+          "beat": 12,
+          "id": "664C4BA1-5C97-861F-863F-33D4382E706F",
+          "isAccent": true,
+          "velocity": 0.9
+        }
+      ],
+      "sound": "caixa"
+    }
+  ]
+}

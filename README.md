@@ -147,7 +147,15 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 - `[통과]`면 앱이 받는 파일, `[거절]`이면 받지 않는 파일입니다(종료 코드 1). 거절 이유는 「Caixa 파트 2마디(3번째 음표, beat 5): … [beatRange]」처럼 나오므로 그대로 고치거나 AI에게 붙여 주면 됩니다.
 - `!`로 시작하는 줄은 경고입니다(앱이 받지만 확인할 것). 예: 앱이 모르는 칸 이름(오타면 강세·약타가 빠집니다), 두 앱 중 한쪽이 거절할 수 있는 선언.
 - 보지 않는 것: 인쇄 반복(`printedRepeats`)의 펼친 재생·방문 연결이 인쇄 정본과 같은지, 앱이 기기 안에서 쓰는 칸(`collection`·`download` 등)의 세부. 이 둘은 경고로만 알립니다. 올린 뒤 내 폰에서 한두 곡을 받아 보는 확인은 여전히 하세요.
-- 규칙 전체와 규칙 코드는 앱 저장소의 악보 파일 스펙(`docs/formats/SPEC.md`)에 있습니다.
+- 규칙 전체와 규칙 코드는 이 묶음의 악보 파일 스펙 [spec/SPEC.md](spec/SPEC.md)에 있습니다.
+
+## 악보 파일 스펙과 샘플 (직접 만드는 개발자·AI용)
+
+앱 밖에서 악보 파일을 만들거나 읽는 프로그램을 짜거나, AI에게 악보를 만들게 할 때 쓰는 자료입니다.
+
+- [spec/SPEC.md](spec/SPEC.md): 형식 버전 1~4와 목록 버전 1~2의 규범(MUST/SHOULD), 칸 사전, 박·초 계산, 거절 규칙과 규칙 코드, 호환(`ext`·`variants`). AI 에이전트에게 줄 때는 11장을 보세요.
+- [spec/conformance/](spec/conformance/README.md): 형식 버전마다 **앱이 받는 파일**과 **거절하는 파일**, 그리고 앱 코드가 계산한 해석 결과(`expected.json`: 마디·음표의 박과 초, 대체 재생 결과). 내 구현이 이 결과와 같으면 앱과 같게 읽는 것입니다. 이 묶음의 검사기도 시험(`node --test`)에서 이 샘플로 판정을 확인합니다.
+- 두 사본은 앱 저장소의 정본과 같게 유지합니다. 고칠 곳은 이슈로 알려 주세요.
 
 최근 바뀐 악보에 점을 보여 주는 `updatedAt`은 `release.json`의 악보에 직접 적습니다(선택, 없어도 앱은 잘 동작합니다). 이미 배포한 악보 파일의 지문을 그대로 두고 옮겨 올 때는 `"scoreBytes": "verbatim"`을 씁니다. 둘 다 [docs/release-json.md](docs/release-json.md).
 
@@ -204,7 +212,7 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 
 **What it is.** A small, self-contained toolkit for a team that wants to host its own score library for the Na Batucada rhythm-practice app. Team members register a link (plus an access number for locked libraries) in the app's score-download screen. The app has no built-in servers.
 
-**Two modes.** (1) *Public*: upload the generated folder to any HTTPS static host (GitHub Pages, Cloudflare Pages, Netlify). Anyone with the link can download. (2) *Locked*: deploy `locked-worker/` to Cloudflare Workers; members enter the link plus a 4–12 digit number, the server exchanges it (`POST /api/access`, rate-limited to 5 tries/minute/IP) for a shared bearer key. Static hosting alone cannot do the locked mode.
+**Two modes.** (1) *Public*: upload the generated folder to any HTTPS static host (GitHub Pages, Cloudflare Pages, Netlify). Anyone with the link can download. (2) *Locked*: deploy `locked-worker/` to Cloudflare Workers; members enter the link plus a 4–12 digit number, the server exchanges it (`POST /api/access`, rate-limited — configured at 5 tries/minute/IP, but Cloudflare counts approximately) for a shared bearer key. Static hosting alone cannot do the locked mode.
 
 **Copyright notice and rights gate.** Every build first prints a copyright notice. `release.json` must say `"visibility": "public" | "locked"` and `"rightsAcknowledged": true` at the top level, or the build stops without writing anything. Only publish scores and source images you have the right to distribute; never put other people's scores or photos in a public library; public files cannot be fully taken back; SHA-256 hashes prove integrity, not permission. Rights holders can be recorded in a score's `ext.attribution` or in `release.json` `attribution` defaults per collection, score and source (fields `composer`, `arranger`, `source`, `copyright`, `license`, `url`, `note`; per-item beats the score file beats the collection, field by field). The defaults feed the printed rights summary and the gate only — they are never written into score bytes. A public build stops if any score or source lacks an open license (`CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-NC-4.0`, `permission-granted`); a locked build only warns about missing licenses. `init.mjs` drafts `"visibility": "locked"`, `"rightsAcknowledged": false` with empty attribution placeholders. Attribution names rights holders; it does not prove permission.
 
@@ -218,7 +226,9 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 
 **Optional fields.** A score may carry `"updatedAt"` (`YYYY-MM-DD`, or `YYYY-MM-DDTHH:MM:SS` followed by `Z` or `±HH:MM`, no fractional seconds — the only forms both apps read) for the app's "recently updated" dot; other forms are rejected. A top-level `"scoreBytes": "verbatim"` publishes each score file's bytes unchanged instead of re-serializing them, so a publisher migrating to this kit keeps the hashes (and URLs) of files it already deployed. It refuses any file that would need rewriting: share envelopes, device-only keys, `isProtected` other than false, a UTF-8 BOM, invalid UTF-8/JSON, or a file failing the usual checks. See `docs/release-json.md`.
 
-**Checking scores.** `node tools/validate.mjs <files>` judges score files and catalogs with the same rules as the app's JSON import (format versions, feature declarations, meters and timing sections, note positions and duplicates, rolls, authored notation sums and ties) and prints reasons as `part · bar: reason [rule code]`. It does not verify the unfolded playback of printed repeats against the printed source; it warns instead. The normative format spec is `docs/formats/SPEC.md` in the app repository.
+**Checking scores.** `node tools/validate.mjs <files>` judges score files and catalogs with the same rules as the app's JSON import (format versions, feature declarations, meters and timing sections, note positions and duplicates, rolls, authored notation sums and ties) and prints reasons as `part · bar: reason [rule code]`. It does not verify the unfolded playback of printed repeats against the printed source; it warns instead.
+
+**Format spec and samples.** The normative score/catalog specification is `spec/SPEC.md` (Korean; section 11 explains how to hand it to an AI agent). `spec/conformance/` holds, per format version, files the app accepts, files it rejects (each breaking one rule, with the rule code), and `expected.json` with the app-computed interpretation (bar and note positions in quarters and seconds, fallback results). An implementation that matches these results reads files the same way as the app. Both are kept identical to the app repository's copies; report problems as issues.
 
 **Important.** The app does not follow redirects, so build with the final address. Do not publish other people's scores in a public library. File hashes only prove that bytes did not change.
 

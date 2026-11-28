@@ -4,10 +4,11 @@ import {readFile, readdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {checkFile, checkScoreText, checkCatalogText, parseJSON, resolveExtension, secondsAt, suggestedKey} from './validate.mjs';
 
-// 의미 검사기(validate.mjs)가 앱과 같은 판정을 내는지 본다. 앱 저장소 안에서만 있는 시험지(적합성 묶음·공유 fixture)는
+// 의미 검사기(validate.mjs)가 앱과 같은 판정을 내는지 본다. 적합성 묶음은 키트 안 사본(spec/conformance, 2026-11-28부터
+// 공개 키트에도 있다 — 앱 저장소 tools/kit-spec/sync.py가 정본과 같게 유지)을 쓴다. 앱 저장소 안에서만 있는 공유 fixture는
 // 공개 묶음만 받은 곳에서는 건너뛴다(schema-lite 시험과 같은 방식).
 const repository = new URL('../../../', import.meta.url).pathname;
-const conformance = join(repository, 'docs/formats/conformance');
+const conformance = new URL('../spec/conformance', import.meta.url).pathname;
 const fixtures = join(repository, 'shared/fixtures');
 const exists = async path => { try { await readdir(path); return true; } catch { return false; } };
 const round6 = value => Math.round(value * 1e6) / 1e6;
@@ -44,7 +45,7 @@ test('정밀도: 기보가 있으면 beat는 기보 onset과 0.000001 안이어�
 });
 
 test('적합성 묶음: accept/는 받고 reject/는 rule 코드로 거절하며, 해석 결과가 앱(expected.json)과 같다', async t => {
-  if (!await exists(conformance)) { t.skip('앱 저장소의 docs/formats/conformance가 없음'); return; }
+  assert.ok(await exists(conformance), 'spec/conformance 사본이 없음 — 앱 저장소에서 tools/kit-spec/sync.py를 돌리세요');
   for (const folder of ['v1', 'v2', 'v3', 'v4', 'catalog']) {
     const expected = JSON.parse(await readFile(join(conformance, folder, 'expected.json'), 'utf8'));
     for (const testCase of expected.cases) {

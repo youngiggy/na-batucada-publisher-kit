@@ -1,0 +1,1057 @@
+{
+  "cases" : [
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 90,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 90,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.6666669999999999
+          }
+        ],
+        "durationSeconds" : 5.3333329999999997,
+        "formatVersion" : 4,
+        "requiredFeatures" : [
+          "notation-v1"
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "9C379364-A097-4C53-ADA2-208B2DA50778",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "382839E3-6CBF-44EE-B8CE-318012B86D62",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 16000,
+                "head" : null,
+                "id" : "98B942E1-2428-45A4-BAB4-5789F0C13F2C",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.66666700000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 24000,
+                "head" : null,
+                "id" : "0B5739C6-FD04-4D7A-896A-CFB6E18246B1",
+                "isAccent" : false,
+                "quarter" : 1.5,
+                "seconds" : 1,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 48000,
+                "head" : null,
+                "id" : "8B65EF07-1CDB-401A-ACFD-614DC42D7B35",
+                "isAccent" : false,
+                "quarter" : 3,
+                "seconds" : 2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 80000,
+                "head" : null,
+                "id" : "2C923801-D30A-4D6B-886F-B5762E9BF020",
+                "isAccent" : false,
+                "quarter" : 5,
+                "seconds" : 3.3333330000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 85333,
+                "head" : null,
+                "id" : "C220103C-AAA0-49F0-A9AB-4E7FF795503E",
+                "isAccent" : false,
+                "quarter" : 5.333333333333333,
+                "seconds" : 3.5555560000000002,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 90667,
+                "head" : null,
+                "id" : "60CFAD09-1E10-4172-80D0-C8FDFD9F0D6E",
+                "isAccent" : false,
+                "quarter" : 5.666666666666667,
+                "seconds" : 3.7777780000000001,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/basic.json",
+      "name" : "accept/basic",
+      "why" : "공개 예제 score-v4.json 그대로(쉼표·붙임줄·셋잇단, beat는 전체 자릿수)"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 90,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 90,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.6666669999999999
+          }
+        ],
+        "durationSeconds" : 5.3333329999999997,
+        "formatVersion" : 4,
+        "requiredFeatures" : [
+          "notation-v1"
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "9C379364-A097-4C53-ADA2-208B2DA50778",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "382839E3-6CBF-44EE-B8CE-318012B86D62",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 16000,
+                "head" : null,
+                "id" : "98B942E1-2428-45A4-BAB4-5789F0C13F2C",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.66666700000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 24000,
+                "head" : null,
+                "id" : "0B5739C6-FD04-4D7A-896A-CFB6E18246B1",
+                "isAccent" : false,
+                "quarter" : 1.5,
+                "seconds" : 1,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 48000,
+                "head" : null,
+                "id" : "8B65EF07-1CDB-401A-ACFD-614DC42D7B35",
+                "isAccent" : false,
+                "quarter" : 3,
+                "seconds" : 2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 80000,
+                "head" : null,
+                "id" : "2C923801-D30A-4D6B-886F-B5762E9BF020",
+                "isAccent" : false,
+                "quarter" : 5,
+                "seconds" : 3.3333330000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 85333,
+                "head" : null,
+                "id" : "C220103C-AAA0-49F0-A9AB-4E7FF795503E",
+                "isAccent" : false,
+                "quarter" : 5.3333329999999997,
+                "seconds" : 3.555555,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 90667,
+                "head" : null,
+                "id" : "60CFAD09-1E10-4172-80D0-C8FDFD9F0D6E",
+                "isAccent" : false,
+                "quarter" : 5.6666670000000003,
+                "seconds" : 3.7777780000000001,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/triplet-six-decimals.json",
+      "name" : "accept/triplet-six-decimals",
+      "why" : "셋잇단 beat를 소수 6자리(5.333333, 5.666667)로 써도 기보 onset과 맞는다"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 90,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 90,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.6666669999999999
+          }
+        ],
+        "durationSeconds" : 5.3333329999999997,
+        "formatVersion" : 4,
+        "requiredFeatures" : [
+          "notation-v1",
+          "circle-x-notehead-v1"
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "C1000000-0000-4000-8000-000000000002",
+            "name" : "Outlined X",
+            "notes" : [
+              {
+                "effectiveHead" : "circleX",
+                "frame24k" : 0,
+                "head" : "circleX",
+                "id" : "C1000000-0000-4000-8000-000000000004",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.69999999999999996
+              },
+              {
+                "effectiveHead" : "circleX",
+                "frame24k" : 64000,
+                "head" : "circleX",
+                "id" : "C1000000-0000-4000-8000-000000000007",
+                "isAccent" : false,
+                "quarter" : 4,
+                "seconds" : 2.6666669999999999,
+                "velocity" : 0.69999999999999996
+              },
+              {
+                "effectiveHead" : "circleX",
+                "frame24k" : 96000,
+                "head" : "circleX",
+                "id" : "C1000000-0000-4000-8000-000000000009",
+                "isAccent" : false,
+                "quarter" : 6,
+                "seconds" : 4,
+                "velocity" : 0.69999999999999996
+              }
+            ],
+            "sound" : "caixa"
+          },
+          {
+            "effectiveSound" : "caixa",
+            "id" : "C1000000-0000-4000-8000-000000000011",
+            "name" : "Plain X",
+            "notes" : [
+              {
+                "effectiveHead" : "cross",
+                "frame24k" : 0,
+                "head" : "cross",
+                "id" : "C1000000-0000-4000-8000-000000000013",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.69999999999999996
+              },
+              {
+                "effectiveHead" : "cross",
+                "frame24k" : 64000,
+                "head" : "cross",
+                "id" : "C1000000-0000-4000-8000-000000000016",
+                "isAccent" : false,
+                "quarter" : 4,
+                "seconds" : 2.6666669999999999,
+                "velocity" : 0.69999999999999996
+              },
+              {
+                "effectiveHead" : "cross",
+                "frame24k" : 96000,
+                "head" : "cross",
+                "id" : "C1000000-0000-4000-8000-000000000018",
+                "isAccent" : false,
+                "quarter" : 6,
+                "seconds" : 4,
+                "velocity" : 0.69999999999999996
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/circle-x.json",
+      "name" : "accept/circle-x",
+      "why" : "공개 예제 score-circle-x-v4.json(원형 X 선언과 사용이 같다)"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 90,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 90,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.6666669999999999
+          }
+        ],
+        "durationSeconds" : 5.3333329999999997,
+        "formatVersion" : 4,
+        "requiredFeatures" : [
+          "notation-v1",
+          "agogo-sound-v1"
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "agogo",
+            "id" : "9C379364-A097-4C53-ADA2-208B2DA50778",
+            "name" : "Agogo",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "382839E3-6CBF-44EE-B8CE-318012B86D62",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 16000,
+                "head" : null,
+                "id" : "98B942E1-2428-45A4-BAB4-5789F0C13F2C",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.66666700000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 24000,
+                "head" : null,
+                "id" : "0B5739C6-FD04-4D7A-896A-CFB6E18246B1",
+                "isAccent" : false,
+                "quarter" : 1.5,
+                "seconds" : 1,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 48000,
+                "head" : null,
+                "id" : "8B65EF07-1CDB-401A-ACFD-614DC42D7B35",
+                "isAccent" : false,
+                "quarter" : 3,
+                "seconds" : 2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 80000,
+                "head" : null,
+                "id" : "2C923801-D30A-4D6B-886F-B5762E9BF020",
+                "isAccent" : false,
+                "quarter" : 5,
+                "seconds" : 3.3333330000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 85333,
+                "head" : null,
+                "id" : "C220103C-AAA0-49F0-A9AB-4E7FF795503E",
+                "isAccent" : false,
+                "quarter" : 5.333333333333333,
+                "seconds" : 3.5555560000000002,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 90667,
+                "head" : null,
+                "id" : "60CFAD09-1E10-4172-80D0-C8FDFD9F0D6E",
+                "isAccent" : false,
+                "quarter" : 5.666666666666667,
+                "seconds" : 3.7777780000000001,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "agogo"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/agogo.json",
+      "name" : "accept/agogo",
+      "why" : "공개 예제 score-agogo-v4.json(staffPosition으로 벨 선택)"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 4,
+        "bars" : [
+          {
+            "bpm" : 90,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 90,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.6666669999999999
+          },
+          {
+            "bpm" : 90,
+            "index" : 2,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 8,
+            "startSeconds" : 5.3333329999999997
+          },
+          {
+            "bpm" : 90,
+            "index" : 3,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 12,
+            "startSeconds" : 8
+          }
+        ],
+        "durationSeconds" : 10.666667,
+        "formatVersion" : 4,
+        "requiredFeatures" : [
+          "notation-v1",
+          "printed-bar-repeats-v1"
+        ],
+        "simplified" : false,
+        "totalQuarters" : 16,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "1AA69F10-27AA-8786-BDA5-029AFBE3EBD6",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "BE54B6B3-0B18-8E8B-AB41-2308FC40021E",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 64000,
+                "head" : null,
+                "id" : "32AC4FEA-DFB1-87E3-82B5-3B73103E4D4A",
+                "isAccent" : false,
+                "quarter" : 4,
+                "seconds" : 2.6666669999999999,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 128000,
+                "head" : null,
+                "id" : "A2E687A8-AE62-8714-919E-7A0061EEB51A",
+                "isAccent" : false,
+                "quarter" : 8,
+                "seconds" : 5.3333329999999997,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 192000,
+                "head" : null,
+                "id" : "664C4BA1-5C97-861F-863F-33D4382E706F",
+                "isAccent" : true,
+                "quarter" : 12,
+                "seconds" : 8,
+                "velocity" : 0.90000000000000002
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/printed-repeat.json",
+      "name" : "accept/printed-repeat",
+      "why" : "공개 예제 score-printed-repeat-v4.json(인쇄 반복 + 펼친 재생)"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 90,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 90,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.6666669999999999
+          }
+        ],
+        "durationSeconds" : 5.3333329999999997,
+        "formatVersion" : 4,
+        "requiredFeatures" : [
+          "notation-v1",
+          "circle-x-notehead-v1"
+        ],
+        "simplified" : true,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "C1000000-0000-4000-8000-000000000002",
+            "name" : "Outlined X",
+            "notes" : [
+              {
+                "effectiveHead" : "circleX",
+                "frame24k" : 0,
+                "head" : "circleX",
+                "id" : "C1000000-0000-4000-8000-000000000004",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.69999999999999996
+              },
+              {
+                "effectiveHead" : "circleX",
+                "frame24k" : 64000,
+                "head" : "circleX",
+                "id" : "C1000000-0000-4000-8000-000000000007",
+                "isAccent" : false,
+                "quarter" : 4,
+                "seconds" : 2.6666669999999999,
+                "velocity" : 0.69999999999999996
+              },
+              {
+                "effectiveHead" : "circleX",
+                "frame24k" : 96000,
+                "head" : "circleX",
+                "id" : "C1000000-0000-4000-8000-000000000009",
+                "isAccent" : false,
+                "quarter" : 6,
+                "seconds" : 4,
+                "velocity" : 0.69999999999999996
+              }
+            ],
+            "sound" : "caixa"
+          },
+          {
+            "effectiveSound" : "caixa",
+            "id" : "C1000000-0000-4000-8000-000000000011",
+            "name" : "Plain X",
+            "notes" : [
+              {
+                "effectiveHead" : "cross",
+                "frame24k" : 0,
+                "head" : "cross",
+                "id" : "C1000000-0000-4000-8000-000000000013",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.69999999999999996
+              },
+              {
+                "effectiveHead" : "circleX",
+                "frame24k" : 64000,
+                "head" : "cross",
+                "id" : "C1000000-0000-4000-8000-000000000016",
+                "isAccent" : false,
+                "quarter" : 4,
+                "seconds" : 2.6666669999999999,
+                "velocity" : 0.69999999999999996
+              },
+              {
+                "effectiveHead" : "cross",
+                "frame24k" : 96000,
+                "head" : "cross",
+                "id" : "C1000000-0000-4000-8000-000000000018",
+                "isAccent" : false,
+                "quarter" : 6,
+                "seconds" : 4,
+                "velocity" : 0.69999999999999996
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/ext-head-fallback.json",
+      "name" : "accept/ext-head-fallback",
+      "why" : "expression.ext.head의 새 머리를 모르면 fallback의 circleX로 그린다(저장 값 cross, 선언 불필요)"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 90,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 90,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.6666669999999999
+          }
+        ],
+        "durationSeconds" : 5.3333329999999997,
+        "formatVersion" : 4,
+        "requiredFeatures" : [
+
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "9C379364-A097-4C53-ADA2-208B2DA50778",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "382839E3-6CBF-44EE-B8CE-318012B86D62",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 16000,
+                "head" : null,
+                "id" : "98B942E1-2428-45A4-BAB4-5789F0C13F2C",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.66666700000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 24000,
+                "head" : null,
+                "id" : "0B5739C6-FD04-4D7A-896A-CFB6E18246B1",
+                "isAccent" : false,
+                "quarter" : 1.5,
+                "seconds" : 1,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 48000,
+                "head" : null,
+                "id" : "8B65EF07-1CDB-401A-ACFD-614DC42D7B35",
+                "isAccent" : false,
+                "quarter" : 3,
+                "seconds" : 2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 80000,
+                "head" : null,
+                "id" : "2C923801-D30A-4D6B-886F-B5762E9BF020",
+                "isAccent" : false,
+                "quarter" : 5,
+                "seconds" : 3.3333330000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 85333,
+                "head" : null,
+                "id" : "C220103C-AAA0-49F0-A9AB-4E7FF795503E",
+                "isAccent" : false,
+                "quarter" : 5.333333333333333,
+                "seconds" : 3.5555560000000002,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 90667,
+                "head" : null,
+                "id" : "60CFAD09-1E10-4172-80D0-C8FDFD9F0D6E",
+                "isAccent" : false,
+                "quarter" : 5.666666666666667,
+                "seconds" : 3.7777780000000001,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/notation-undeclared.json",
+      "name" : "accept/notation-undeclared",
+      "why" : "notation이 있는데 notation-v1을 선언하지 않아도 받는다(reader 규칙, SPEC 7.4 — writer는 반드시 선언한다)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 기보의 타격과 오디오 음표가 다릅니다."
+      },
+      "file" : "reject/triplet-five-decimals.json",
+      "name" : "reject/triplet-five-decimals",
+      "rule" : "notation",
+      "why" : "5.33333은 기보 onset 16/3과 1e-6보다 멀다(소수 5자리는 부족)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 쉼표를 포함해 마디를 채우세요."
+      },
+      "file" : "reject/bar-not-filled.json",
+      "name" : "reject/bar-not-filled",
+      "rule" : "notation",
+      "why" : "마디의 음표·쉼표 길이 합이 마디 길이와 같아야 한다(마지막 쉼표 제거)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 지원하지 않는 notation 버전입니다: 2."
+      },
+      "file" : "reject/notation-version-2.json",
+      "name" : "reject/notation-version-2",
+      "rule" : "notation",
+      "why" : "notation.version은 1만 읽는다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 파트 연결을 확인하세요."
+      },
+      "file" : "reject/part-track-mismatch.json",
+      "name" : "reject/part-track-mismatch",
+      "rule" : "notation",
+      "why" : "기보 파트의 trackID는 tracks의 id와 하나씩 맞아야 한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 모든 마디가 필요합니다."
+      },
+      "file" : "reject/measure-missing.json",
+      "name" : "reject/measure-missing",
+      "rule" : "notation",
+      "why" : "기보 파트는 모든 마디(barCount개)를 가져야 한다(둘째 마디 제거)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 박자·템포·마디 순서를 확인하세요."
+      },
+      "file" : "reject/measure-tempo-mismatch.json",
+      "name" : "reject/measure-tempo-mismatch",
+      "rule" : "notation",
+      "why" : "마디 bpm은 악보 템포와 같아야 한다(첫 마디 100)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 음가·쉼표·유리수 길이 또는 ID를 확인하세요."
+      },
+      "file" : "reject/written-value-mismatch.json",
+      "name" : "reject/written-value-mismatch",
+      "rule" : "notation",
+      "why" : "음가(value·dots·tuplet)로 계산한 길이가 duration과 같아야 한다(4분 길이에 half)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 마디 길이를 초과했습니다."
+      },
+      "file" : "reject/bar-overflow.json",
+      "name" : "reject/bar-overflow",
+      "rule" : "notation",
+      "why" : "음표·쉼표 길이의 합이 마디 길이를 넘을 수 없다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 쉼표는 타격·붙임줄·빔을 가질 수 없습니다."
+      },
+      "file" : "reject/rest-with-beam.json",
+      "name" : "reject/rest-with-beam",
+      "rule" : "notation",
+      "why" : "쉼표에는 noteID·tieFrom·beamGroup을 둘 수 없다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 붙임줄 연속음은 재타격할 수 없습니다."
+      },
+      "file" : "reject/tie-with-attack.json",
+      "name" : "reject/tie-with-attack",
+      "rule" : "notation",
+      "why" : "붙임줄로 이어진 음(tieFrom)은 noteID(타격)를 가질 수 없다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 타격 연결이 필요합니다."
+      },
+      "file" : "reject/note-without-attack.json",
+      "name" : "reject/note-without-attack",
+      "rule" : "notation",
+      "why" : "붙임줄이 아닌 음표는 noteID(타격 연결)가 있어야 한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 한 마디 쉼표는 온쉼표 기호로 마디 전체를 채워야 합니다."
+      },
+      "file" : "reject/measure-rest-not-whole.json",
+      "name" : "reject/measure-rest-not-whole",
+      "rule" : "notation",
+      "why" : "isMeasureRest 쉼표는 마디 처음부터 온쉼표로 마디 전체를 채워야 한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 빔은 8분 이하 음표에만 적용합니다."
+      },
+      "file" : "reject/beam-on-quarter.json",
+      "name" : "reject/beam-on-quarter",
+      "rule" : "notation",
+      "why" : "beamGroup은 8분음표 이하에만 둔다(4분음표에 빔)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 빔 묶음은 한 마디의 연속 음표여야 합니다."
+      },
+      "file" : "reject/beam-single-member.json",
+      "name" : "reject/beam-single-member",
+      "rule" : "notation",
+      "why" : "빔 묶음은 같은 마디의 연속 음표 2개 이상이어야 한다(한 음만 남김)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 잇단음표 비율과 묶음을 확인하세요."
+      },
+      "file" : "reject/tuplet-group-split.json",
+      "name" : "reject/tuplet-group-split",
+      "rule" : "notation",
+      "why" : "잇단음표 묶음은 actual개의 연속 음표가 같은 비율·음가여야 한다(한 음을 다른 묶음으로)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "기보 정보가 올바르지 않습니다. 기보 ID가 중복됩니다."
+      },
+      "file" : "reject/group-id-reused.json",
+      "name" : "reject/group-id-reused",
+      "rule" : "notation",
+      "why" : "beamGroup·tuplet groupID는 마디·요소 id와 겹칠 수 없다(빔 id = 마디 id)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "이 악보 형식이나 필수 기능은 아직 지원하지 않습니다. 원본을 보존하고 지원 앱을 확인해 주세요."
+      },
+      "file" : "reject/notation-in-v3.json",
+      "name" : "reject/notation-in-v3",
+      "rule" : "formatVersionLow",
+      "why" : "notation은 formatVersion 4에서만"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "이 악보 형식이나 필수 기능은 아직 지원하지 않습니다. 원본을 보존하고 지원 앱을 확인해 주세요."
+      },
+      "file" : "reject/circle-x-undeclared.json",
+      "name" : "reject/circle-x-undeclared",
+      "rule" : "featureMissing",
+      "why" : "circleX 머리를 쓰면 circle-x-notehead-v1을 선언해야 한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "이 악보 형식이나 필수 기능은 아직 지원하지 않습니다. 원본을 보존하고 지원 앱을 확인해 주세요."
+      },
+      "file" : "reject/printed-repeat-undeclared.json",
+      "name" : "reject/printed-repeat-undeclared",
+      "rule" : "featureMissing",
+      "why" : "printedRepeats가 있으면 printed-bar-repeats-v1을 선언해야 한다"
+    }
+  ],
+  "description" : "formatVersion 4(+ 명시 기보 notation-v1, 인쇄 반복) 적합성 사례. accept/는 앱이 받아야 하고 reject/는 거절해야 한다. rule은 사람이 정한 어긴 규칙 코드(docs/formats/SPEC.md 7장), expect는 iOS 앱 코드가 계산한 값이다(make conformance-update). 판정 방법은 README.md."
+}

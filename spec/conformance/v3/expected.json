@@ -1,0 +1,347 @@
+{
+  "cases" : [
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 100,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 100,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.3999999999999999
+          }
+        ],
+        "durationSeconds" : 4.7999999999999998,
+        "formatVersion" : 3,
+        "requiredFeatures" : [
+
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000A",
+                "isAccent" : true,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 14400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000B",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.59999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 28800,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000C",
+                "isAccent" : false,
+                "quarter" : 2,
+                "seconds" : 1.2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 43200,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000D",
+                "isAccent" : false,
+                "quarter" : 3,
+                "seconds" : 1.8,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 57600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000E",
+                "isAccent" : true,
+                "quarter" : 4,
+                "seconds" : 2.3999999999999999,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 72000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000F",
+                "isAccent" : false,
+                "quarter" : 5,
+                "seconds" : 3,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 86400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-000000000010",
+                "isAccent" : false,
+                "quarter" : 6,
+                "seconds" : 3.6000000000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 100800,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-000000000011",
+                "isAccent" : false,
+                "quarter" : 7,
+                "seconds" : 4.2000000000000002,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/basic.json",
+      "name" : "accept/basic",
+      "why" : "공개 예제 score-v3.json 그대로(구간 하나)"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 4,
+        "bars" : [
+          {
+            "bpm" : 100,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 100,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.3999999999999999
+          },
+          {
+            "bpm" : 80,
+            "index" : 2,
+            "meter" : "2/4",
+            "quarters" : 2,
+            "startQuarter" : 8,
+            "startSeconds" : 4.7999999999999998
+          },
+          {
+            "bpm" : 180,
+            "index" : 3,
+            "meter" : "12/8",
+            "quarters" : 6,
+            "startQuarter" : 10,
+            "startSeconds" : 6.2999999999999998
+          }
+        ],
+        "durationSeconds" : 8.3000000000000007,
+        "formatVersion" : 3,
+        "requiredFeatures" : [
+
+        ],
+        "simplified" : false,
+        "totalQuarters" : 16,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000001",
+                "isAccent" : true,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 28800,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000002",
+                "isAccent" : false,
+                "quarter" : 2,
+                "seconds" : 1.2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 57600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000003",
+                "isAccent" : false,
+                "quarter" : 4,
+                "seconds" : 2.3999999999999999,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 86400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000004",
+                "isAccent" : false,
+                "quarter" : 6,
+                "seconds" : 3.6000000000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 115200,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000005",
+                "isAccent" : true,
+                "quarter" : 8,
+                "seconds" : 4.7999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 133200,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000006",
+                "isAccent" : false,
+                "quarter" : 9,
+                "seconds" : 5.5499999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 151200,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000007",
+                "isAccent" : true,
+                "quarter" : 10,
+                "seconds" : 6.2999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 163200,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000008",
+                "isAccent" : false,
+                "quarter" : 11.5,
+                "seconds" : 6.7999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 175200,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000009",
+                "isAccent" : false,
+                "quarter" : 13,
+                "seconds" : 7.2999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 187200,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000010",
+                "isAccent" : false,
+                "quarter" : 14.5,
+                "seconds" : 7.7999999999999998,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/meter-and-tempo-change.json",
+      "name" : "accept/meter-and-tempo-change",
+      "why" : "4/4(100) → 2/4(80) → 12/8(180): 초는 구간마다 그 bpm으로 센다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "악보 구간의 박자·템포 또는 마디 연결이 올바르지 않습니다."
+      },
+      "file" : "reject/sections-do-not-add-up.json",
+      "name" : "reject/sections-do-not-add-up",
+      "rule" : "timingSections",
+      "why" : "구간 barCount의 합이 최상위 barCount와 같아야 한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "악보 구간의 박자·템포 또는 마디 연결이 올바르지 않습니다."
+      },
+      "file" : "reject/first-section-tempo.json",
+      "name" : "reject/first-section-tempo",
+      "rule" : "timingSections",
+      "why" : "첫 구간의 bpm은 최상위 bpm과 같아야 한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+          "formatVersionLow"
+        ],
+        "appMessage" : "이 악보 형식이나 필수 기능은 아직 지원하지 않습니다. 원본을 보존하고 지원 앱을 확인해 주세요."
+      },
+      "file" : "reject/sections-in-v2.json",
+      "name" : "reject/sections-in-v2",
+      "rule" : "formatVersionLow",
+      "why" : "timingSections는 formatVersion 3 이상에서만"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+
+        ],
+        "appMessage" : "악보 구간의 박자·템포 또는 마디 연결이 올바르지 않습니다."
+      },
+      "file" : "reject/seven-eight-section.json",
+      "name" : "reject/seven-eight-section",
+      "rule" : "timingSections",
+      "why" : "구간의 마디도 4분음표 정수 길이여야 한다(7/8 = 3.5 거절)"
+    }
+  ],
+  "description" : "formatVersion 3(+ 구간별 박자·템포 timingSections) 적합성 사례. accept/는 앱이 받아야 하고 reject/는 거절해야 한다. rule은 사람이 정한 어긴 규칙 코드(docs/formats/SPEC.md 7장), expect는 iOS 앱 코드가 계산한 값이다(make conformance-update). 판정 방법은 README.md."
+}

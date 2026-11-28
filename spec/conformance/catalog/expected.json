@@ -1,0 +1,107 @@
+{
+  "cases" : [
+    {
+      "expect" : {
+        "accepted" : true,
+        "catalogVersion" : 1,
+        "entries" : [
+          {
+            "compatible" : true,
+            "id" : "00000000-0000-4000-8000-000000000001",
+            "kind" : "score",
+            "selected" : {
+              "scoreSchemaVersion" : 4,
+              "sha256" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "url" : "https://scores.example/team/scores/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
+            }
+          }
+        ]
+      },
+      "file" : "accept/v1-one-score.json",
+      "name" : "accept/v1-one-score",
+      "why" : "catalogVersion 1, 악보 항목 하나"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "catalogVersion" : 2,
+        "entries" : [
+          {
+            "compatible" : true,
+            "id" : "00000000-0000-4000-8000-000000000002",
+            "kind" : "source",
+            "selected" : {
+              "scoreSchemaVersion" : 1,
+              "sha256" : "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "url" : "https://scores.example/team/sources/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.png"
+            }
+          },
+          {
+            "compatible" : true,
+            "id" : "00000000-0000-4000-8000-000000000003",
+            "kind" : "score",
+            "selected" : {
+              "scoreSchemaVersion" : 4,
+              "sha256" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "url" : "https://scores.example/team/scores/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.json"
+            }
+          }
+        ]
+      },
+      "file" : "accept/v2-source-variants.json",
+      "name" : "accept/v2-source-variants",
+      "why" : "catalogVersion 2: 원본(kind=source)·게시자·variants(모르는 기능 판은 건너뛰고 아는 판을 고른다)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appError" : "invalidCatalog"
+      },
+      "file" : "reject/http-url.json",
+      "name" : "reject/http-url",
+      "rule" : "catalogURL",
+      "why" : "항목 url은 https여야 한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appError" : "invalidCatalog"
+      },
+      "file" : "reject/v1-with-source.json",
+      "name" : "reject/v1-with-source",
+      "rule" : "catalogSourceInV1",
+      "why" : "catalogVersion 1에는 원본(kind=source) 항목을 둘 수 없다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appError" : "invalidCatalog"
+      },
+      "file" : "reject/duplicate-entry-id.json",
+      "name" : "reject/duplicate-entry-id",
+      "rule" : "catalogDuplicateID",
+      "why" : "항목 id가 겹친다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appError" : "unsupportedCatalog"
+      },
+      "file" : "reject/catalog-version-3.json",
+      "name" : "reject/catalog-version-3",
+      "rule" : "catalogVersion",
+      "why" : "모르는 catalogVersion은 목록 전체를 「앱 업데이트 필요」로 거절한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appError" : "invalid"
+      },
+      "file" : "reject/uppercase-sha256.json",
+      "name" : "reject/uppercase-sha256",
+      "rule" : "catalogSHA256",
+      "why" : "sha256은 소문자 16진수 64자"
+    }
+  ],
+  "description" : "다운로드 목록 catalog.json(catalogVersion 1–2) 적합성 사례. accept/는 앱이 받아야 하고 reject/는 거절해야 한다. rule은 사람이 정한 어긴 규칙 코드(docs/formats/SPEC.md 7장), expect는 iOS 앱 코드가 계산한 값이다(make conformance-update). 판정 방법은 README.md."
+}

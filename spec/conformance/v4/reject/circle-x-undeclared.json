@@ -1,0 +1,239 @@
+{
+  "id": "C1000000-0000-4000-8000-000000000001",
+  "title": "Circle-X whole and half QA",
+  "bpm": 90,
+  "beatsPerBar": 4,
+  "barCount": 2,
+  "tracks": [
+    {
+      "id": "C1000000-0000-4000-8000-000000000002",
+      "name": "Outlined X",
+      "sound": "caixa",
+      "notes": [
+        {
+          "id": "C1000000-0000-4000-8000-000000000004",
+          "beat": 0,
+          "velocity": 0.7,
+          "isAccent": false,
+          "expression": {
+            "head": "circleX"
+          }
+        },
+        {
+          "id": "C1000000-0000-4000-8000-000000000007",
+          "beat": 4,
+          "velocity": 0.7,
+          "isAccent": false,
+          "expression": {
+            "head": "circleX"
+          }
+        },
+        {
+          "id": "C1000000-0000-4000-8000-000000000009",
+          "beat": 6,
+          "velocity": 0.7,
+          "isAccent": false,
+          "expression": {
+            "head": "circleX"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1000000-0000-4000-8000-000000000011",
+      "name": "Plain X",
+      "sound": "caixa",
+      "notes": [
+        {
+          "id": "C1000000-0000-4000-8000-000000000013",
+          "beat": 0,
+          "velocity": 0.7,
+          "isAccent": false,
+          "expression": {
+            "head": "cross"
+          }
+        },
+        {
+          "id": "C1000000-0000-4000-8000-000000000016",
+          "beat": 4,
+          "velocity": 0.7,
+          "isAccent": false,
+          "expression": {
+            "head": "cross"
+          }
+        },
+        {
+          "id": "C1000000-0000-4000-8000-000000000018",
+          "beat": 6,
+          "velocity": 0.7,
+          "isAccent": false,
+          "expression": {
+            "head": "cross"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewNote": "Public synthetic visual fixture. Shape alone never specifies a technique.",
+  "isReviewed": true,
+  "createdAt": 0,
+  "isProtected": true,
+  "formatVersion": 4,
+  "requiredFeatures": [
+    "notation-v1"
+  ],
+  "notatedMeter": {
+    "numerator": 4,
+    "denominator": 4
+  },
+  "notation": {
+    "version": 1,
+    "source": "authored",
+    "parts": [
+      {
+        "trackID": "C1000000-0000-4000-8000-000000000002",
+        "measures": [
+          {
+            "id": "C1000000-0000-4000-8000-000000000003",
+            "barIndex": 0,
+            "meter": {
+              "numerator": 4,
+              "denominator": 4
+            },
+            "bpm": 90,
+            "elements": [
+              {
+                "id": "C1000000-0000-4000-8000-000000000005",
+                "kind": "note",
+                "onset": {
+                  "numerator": 0,
+                  "denominator": 1
+                },
+                "duration": {
+                  "numerator": 4,
+                  "denominator": 1
+                },
+                "value": "whole",
+                "dots": 0,
+                "noteID": "C1000000-0000-4000-8000-000000000004"
+              }
+            ]
+          },
+          {
+            "id": "C1000000-0000-4000-8000-000000000006",
+            "barIndex": 1,
+            "meter": {
+              "numerator": 4,
+              "denominator": 4
+            },
+            "bpm": 90,
+            "elements": [
+              {
+                "id": "C1000000-0000-4000-8000-000000000008",
+                "kind": "note",
+                "onset": {
+                  "numerator": 0,
+                  "denominator": 1
+                },
+                "duration": {
+                  "numerator": 2,
+                  "denominator": 1
+                },
+                "value": "half",
+                "dots": 0,
+                "noteID": "C1000000-0000-4000-8000-000000000007"
+              },
+              {
+                "id": "C1000000-0000-4000-8000-000000000010",
+                "kind": "note",
+                "onset": {
+                  "numerator": 2,
+                  "denominator": 1
+                },
+                "duration": {
+                  "numerator": 2,
+                  "denominator": 1
+                },
+                "value": "half",
+                "dots": 0,
+                "noteID": "C1000000-0000-4000-8000-000000000009"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trackID": "C1000000-0000-4000-8000-000000000011",
+        "measures": [
+          {
+            "id": "C1000000-0000-4000-8000-000000000012",
+            "barIndex": 0,
+            "meter": {
+              "numerator": 4,
+              "denominator": 4
+            },
+            "bpm": 90,
+            "elements": [
+              {
+                "id": "C1000000-0000-4000-8000-000000000014",
+                "kind": "note",
+                "onset": {
+                  "numerator": 0,
+                  "denominator": 1
+                },
+                "duration": {
+                  "numerator": 4,
+                  "denominator": 1
+                },
+                "value": "whole",
+                "dots": 0,
+                "noteID": "C1000000-0000-4000-8000-000000000013"
+              }
+            ]
+          },
+          {
+            "id": "C1000000-0000-4000-8000-000000000015",
+            "barIndex": 1,
+            "meter": {
+              "numerator": 4,
+              "denominator": 4
+            },
+            "bpm": 90,
+            "elements": [
+              {
+                "id": "C1000000-0000-4000-8000-000000000017",
+                "kind": "note",
+                "onset": {
+                  "numerator": 0,
+                  "denominator": 1
+                },
+                "duration": {
+                  "numerator": 2,
+                  "denominator": 1
+                },
+                "value": "half",
+                "dots": 0,
+                "noteID": "C1000000-0000-4000-8000-000000000016"
+              },
+              {
+                "id": "C1000000-0000-4000-8000-000000000019",
+                "kind": "note",
+                "onset": {
+                  "numerator": 2,
+                  "denominator": 1
+                },
+                "duration": {
+                  "numerator": 2,
+                  "denominator": 1
+                },
+                "value": "half",
+                "dots": 0,
+                "noteID": "C1000000-0000-4000-8000-000000000018"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

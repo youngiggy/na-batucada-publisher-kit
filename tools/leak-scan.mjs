@@ -40,7 +40,9 @@ export async function scan(directory, {ignore = ['.gitignore', 'PUBLISH-CHECKLIS
     if (!TEXT_EXTENSIONS.has(extname(path).toLowerCase())) { skipped.push(name); continue; }
     const text = await readFile(path, 'utf8');
     for (const [label, pattern] of [...PATTERNS, ...extra]) {
-      const match = pattern.exec(text);
+      // 한 글자만 반복한 값(aaaa…·0000…)은 시험·예시용 자리표시라 건너뛴다(스펙 적합성 묶음의 가짜 지문).
+      const global = new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : pattern.flags + 'g');
+      const match = [...text.matchAll(global)].find(found => !/^(.)\1*$/iu.test(found[0]));
       if (match) findings.push({file: name, label, sample: match[0].slice(0, 40)});
     }
   }

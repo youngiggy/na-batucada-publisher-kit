@@ -1,0 +1,1026 @@
+{
+  "cases" : [
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 100,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 100,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.3999999999999999
+          }
+        ],
+        "durationSeconds" : 4.7999999999999998,
+        "formatVersion" : 2,
+        "requiredFeatures" : [
+
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000A",
+                "isAccent" : true,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 14400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000B",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.59999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 28800,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000C",
+                "isAccent" : false,
+                "quarter" : 2,
+                "seconds" : 1.2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 43200,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000D",
+                "isAccent" : false,
+                "quarter" : 3,
+                "seconds" : 1.8,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 57600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000E",
+                "isAccent" : true,
+                "quarter" : 4,
+                "seconds" : 2.3999999999999999,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 72000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-00000000000F",
+                "isAccent" : false,
+                "quarter" : 5,
+                "seconds" : 3,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 86400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-000000000010",
+                "isAccent" : false,
+                "quarter" : 6,
+                "seconds" : 3.6000000000000001,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 100800,
+                "head" : null,
+                "id" : "00000000-0000-0000-0000-000000000011",
+                "isAccent" : false,
+                "quarter" : 7,
+                "seconds" : 4.2000000000000002,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/basic.json",
+      "name" : "accept/basic",
+      "why" : "공개 예제 score-v2.json 그대로"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 100,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 100,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.3999999999999999
+          }
+        ],
+        "durationSeconds" : 4.7999999999999998,
+        "formatVersion" : 2,
+        "requiredFeatures" : [
+          "agogo-sound-v1"
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000001",
+                "isAccent" : true,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 1
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 3600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000002",
+                "isAccent" : false,
+                "quarter" : 0.25,
+                "seconds" : 0.14999999999999999,
+                "velocity" : 0.34999999999999998
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 14400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000003",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.59999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 28800,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000004",
+                "isAccent" : false,
+                "quarter" : 2,
+                "seconds" : 1.2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 62400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000005",
+                "isAccent" : false,
+                "quarter" : 4.3333329999999997,
+                "seconds" : 2.6000000000000001,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          },
+          {
+            "effectiveSound" : "agogo",
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "name" : "Agogo",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000001",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 21600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000002",
+                "isAccent" : false,
+                "quarter" : 1.5,
+                "seconds" : 0.90000000000000002,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : "cross",
+                "frame24k" : 72000,
+                "head" : "cross",
+                "id" : "00000000-0000-0000-0002-000000000003",
+                "isAccent" : true,
+                "quarter" : 5,
+                "seconds" : 3,
+                "velocity" : 1
+              }
+            ],
+            "sound" : "agogo"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/ai-example.json",
+      "name" : "accept/ai-example",
+      "why" : "AI 지시문의 완성 예(아고고·롤·약타·셋잇단 4.333333)"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 120,
+            "index" : 0,
+            "meter" : "6/8",
+            "quarters" : 3,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 120,
+            "index" : 1,
+            "meter" : "6/8",
+            "quarters" : 3,
+            "startQuarter" : 3,
+            "startSeconds" : 1.5
+          }
+        ],
+        "durationSeconds" : 3,
+        "formatVersion" : 2,
+        "requiredFeatures" : [
+
+        ],
+        "simplified" : false,
+        "totalQuarters" : 6,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000001",
+                "isAccent" : true,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 1
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 6000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000002",
+                "isAccent" : false,
+                "quarter" : 0.5,
+                "seconds" : 0.25,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 12000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000003",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.5,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 18000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000004",
+                "isAccent" : true,
+                "quarter" : 1.5,
+                "seconds" : 0.75,
+                "velocity" : 1
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 24000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000005",
+                "isAccent" : false,
+                "quarter" : 2,
+                "seconds" : 1,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 30000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000006",
+                "isAccent" : false,
+                "quarter" : 2.5,
+                "seconds" : 1.25,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 36000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000007",
+                "isAccent" : true,
+                "quarter" : 3,
+                "seconds" : 1.5,
+                "velocity" : 1
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 54000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000008",
+                "isAccent" : true,
+                "quarter" : 4.5,
+                "seconds" : 2.25,
+                "velocity" : 1
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/six-eight.json",
+      "name" : "accept/six-eight",
+      "why" : "6/8은 beatsPerBar 3, 8분음표 = 0.5, bpm은 4분음표 기준"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 100,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 100,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.3999999999999999
+          }
+        ],
+        "durationSeconds" : 4.7999999999999998,
+        "formatVersion" : 2,
+        "requiredFeatures" : [
+          "agogo-sound-v1"
+        ],
+        "simplified" : true,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "timbau",
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000001",
+                "isAccent" : true,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 1
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 3600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000002",
+                "isAccent" : false,
+                "quarter" : 0.25,
+                "seconds" : 0.14999999999999999,
+                "velocity" : 0.34999999999999998
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 14400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000003",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.59999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 28800,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000004",
+                "isAccent" : false,
+                "quarter" : 2,
+                "seconds" : 1.2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 62400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000005",
+                "isAccent" : false,
+                "quarter" : 4.3333329999999997,
+                "seconds" : 2.6000000000000001,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          },
+          {
+            "effectiveSound" : "agogo",
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "name" : "Agogo",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000001",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 21600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000002",
+                "isAccent" : false,
+                "quarter" : 1.5,
+                "seconds" : 0.90000000000000002,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : "cross",
+                "frame24k" : 72000,
+                "head" : "cross",
+                "id" : "00000000-0000-0000-0002-000000000003",
+                "isAccent" : true,
+                "quarter" : 5,
+                "seconds" : 3,
+                "velocity" : 1
+              }
+            ],
+            "sound" : "agogo"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/ext-sound-fallback.json",
+      "name" : "accept/ext-sound-fallback",
+      "why" : "ext.sound의 새 소리를 모르면 fallback에서 아는 첫 값(timbau)으로 재생, 단순화됨"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 100,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 100,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.3999999999999999
+          }
+        ],
+        "durationSeconds" : 4.7999999999999998,
+        "formatVersion" : 2,
+        "requiredFeatures" : [
+          "agogo-sound-v1",
+          "notation-v1"
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000001",
+                "isAccent" : true,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 1
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 3600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000002",
+                "isAccent" : false,
+                "quarter" : 0.25,
+                "seconds" : 0.14999999999999999,
+                "velocity" : 0.34999999999999998
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 14400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000003",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.59999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 28800,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000004",
+                "isAccent" : false,
+                "quarter" : 2,
+                "seconds" : 1.2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 62400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000005",
+                "isAccent" : false,
+                "quarter" : 4.3333329999999997,
+                "seconds" : 2.6000000000000001,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          },
+          {
+            "effectiveSound" : "agogo",
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "name" : "Agogo",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000001",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 21600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000002",
+                "isAccent" : false,
+                "quarter" : 1.5,
+                "seconds" : 0.90000000000000002,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : "cross",
+                "frame24k" : 72000,
+                "head" : "cross",
+                "id" : "00000000-0000-0000-0002-000000000003",
+                "isAccent" : true,
+                "quarter" : 5,
+                "seconds" : 3,
+                "velocity" : 1
+              }
+            ],
+            "sound" : "agogo"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/notation-feature-without-notation.json",
+      "name" : "accept/notation-feature-without-notation",
+      "why" : "기보(notation) 없이 notation-v1만 선언해도 받고 선언은 그대로 둔다(reader 규칙, SPEC 7.4 — writer는 선언하지 않는다)"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 100,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 100,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.3999999999999999
+          }
+        ],
+        "durationSeconds" : 4.7999999999999998,
+        "formatVersion" : 2,
+        "requiredFeatures" : [
+          "agogo-sound-v1"
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000001",
+                "isAccent" : true,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 1
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 3600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000002",
+                "isAccent" : false,
+                "quarter" : 0.25,
+                "seconds" : 0.14999999999999999,
+                "velocity" : 0.34999999999999998
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 14400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000003",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.59999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 28800,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000004",
+                "isAccent" : false,
+                "quarter" : 2,
+                "seconds" : 1.2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 62400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000005",
+                "isAccent" : false,
+                "quarter" : 4.3333329999999997,
+                "seconds" : 2.6000000000000001,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          },
+          {
+            "effectiveSound" : "agogo",
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "name" : "Agogo",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000001",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 21600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000002",
+                "isAccent" : false,
+                "quarter" : 1.5,
+                "seconds" : 0.90000000000000002,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : "cross",
+                "frame24k" : 72000,
+                "head" : "cross",
+                "id" : "00000000-0000-0000-0002-000000000003",
+                "isAccent" : true,
+                "quarter" : 5,
+                "seconds" : 3,
+                "velocity" : 1
+              }
+            ],
+            "sound" : "agogo"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/ext-attribution.json",
+      "name" : "accept/ext-attribution",
+      "why" : "ext.attribution(권리 표기, 무시 가능 등급)의 칸을 모두 쓴 파일 — 재생·판정은 그대로"
+    },
+    {
+      "expect" : {
+        "accepted" : true,
+        "barCount" : 2,
+        "bars" : [
+          {
+            "bpm" : 100,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          },
+          {
+            "bpm" : 100,
+            "index" : 1,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 4,
+            "startSeconds" : 2.3999999999999999
+          }
+        ],
+        "durationSeconds" : 4.7999999999999998,
+        "formatVersion" : 2,
+        "requiredFeatures" : [
+          "agogo-sound-v1"
+        ],
+        "simplified" : false,
+        "totalQuarters" : 8,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000001",
+                "isAccent" : true,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 1
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 3600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000002",
+                "isAccent" : false,
+                "quarter" : 0.25,
+                "seconds" : 0.14999999999999999,
+                "velocity" : 0.34999999999999998
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 14400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000003",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.59999999999999998,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 28800,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000004",
+                "isAccent" : false,
+                "quarter" : 2,
+                "seconds" : 1.2,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 62400,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000005",
+                "isAccent" : false,
+                "quarter" : 4.3333329999999997,
+                "seconds" : 2.6000000000000001,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          },
+          {
+            "effectiveSound" : "agogo",
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "name" : "Agogo",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000001",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 21600,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000002",
+                "isAccent" : false,
+                "quarter" : 1.5,
+                "seconds" : 0.90000000000000002,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : "cross",
+                "frame24k" : 72000,
+                "head" : "cross",
+                "id" : "00000000-0000-0000-0002-000000000003",
+                "isAccent" : true,
+                "quarter" : 5,
+                "seconds" : 3,
+                "velocity" : 1
+              }
+            ],
+            "sound" : "agogo"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/ext-attribution-malformed.json",
+      "name" : "accept/ext-attribution-malformed",
+      "why" : "모양이 틀린 ext.attribution은 버리고 악보는 거절하지 않는다(SPEC 8.6)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+          "meterMismatch"
+        ],
+        "appMessage" : "원본 박자표와 연습 마디 길이가 일치하지 않습니다."
+      },
+      "file" : "reject/meter-mismatch.json",
+      "name" : "reject/meter-mismatch",
+      "rule" : "meterMismatch",
+      "why" : "notatedMeter 6/8은 beatsPerBar 3이어야 한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+          "rollOverlap"
+        ],
+        "appMessage" : "롤은 같은 위치에 중복할 수 없고, 길이는 다음 주음이나 악보 끝을 넘을 수 없어요."
+      },
+      "file" : "reject/roll-overlap.json",
+      "name" : "reject/roll-overlap",
+      "rule" : "rollOverlap",
+      "why" : "롤 길이가 그 파트의 다음 음표를 넘는다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+          "featureMissing"
+        ],
+        "appMessage" : "이 악보 형식이나 필수 기능은 아직 지원하지 않습니다. 원본을 보존하고 지원 앱을 확인해 주세요."
+      },
+      "file" : "reject/agogo-undeclared.json",
+      "name" : "reject/agogo-undeclared",
+      "rule" : "featureMissing",
+      "why" : "agogo 파트가 있으면 agogo-sound-v1을 선언해야 한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+          "featureDuplicate"
+        ],
+        "appMessage" : "이 악보 형식이나 필수 기능은 아직 지원하지 않습니다. 원본을 보존하고 지원 앱을 확인해 주세요."
+      },
+      "file" : "reject/feature-declared-twice.json",
+      "name" : "reject/feature-declared-twice",
+      "rule" : "featureDuplicate",
+      "why" : "같은 기능을 두 번 선언한 파일은 가져오지 않는다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+          "type"
+        ],
+        "appMessage" : "DecodingError"
+      },
+      "file" : "reject/beat-as-text.json",
+      "name" : "reject/beat-as-text",
+      "rule" : "type",
+      "why" : "beat는 숫자여야 한다(\"2\" 글자는 안 된다)"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+          "formatVersion4"
+        ],
+        "appMessage" : "이 악보 형식이나 필수 기능은 아직 지원하지 않습니다. 원본을 보존하고 지원 앱을 확인해 주세요."
+      },
+      "file" : "reject/format-version-4-without-notation.json",
+      "name" : "reject/format-version-4-without-notation",
+      "rule" : "formatVersion4",
+      "why" : "formatVersion 4는 notation이 있어야 한다"
+    },
+    {
+      "expect" : {
+        "accepted" : false,
+        "appCodes" : [
+          "meterMismatch"
+        ],
+        "appMessage" : "원본 박자표와 연습 마디 길이가 일치하지 않습니다."
+      },
+      "file" : "reject/seven-eight.json",
+      "name" : "reject/seven-eight",
+      "rule" : "meterMismatch",
+      "why" : "7/8처럼 4분음표 정수가 아닌 마디는 만들 수 없다"
+    }
+  ],
+  "description" : "formatVersion 2(+ 주법 expression·원래 박자표 notatedMeter, ext 대체 재생) 적합성 사례. accept/는 앱이 받아야 하고 reject/는 거절해야 한다. rule은 사람이 정한 어긴 규칙 코드(docs/formats/SPEC.md 7장), expect는 iOS 앱 코드가 계산한 값이다(make conformance-update). 판정 방법은 README.md."
+}

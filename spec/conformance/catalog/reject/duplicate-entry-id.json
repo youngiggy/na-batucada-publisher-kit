@@ -1,0 +1,27 @@
+{
+  "catalogVersion": 1,
+  "entries": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "collection": {
+        "repertoire": "연습곡",
+        "version": "2026"
+      },
+      "title": "기본 연습",
+      "scoreSchemaVersion": 4,
+      "url": "https://scores.example/team/scores/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "collection": {
+        "repertoire": "연습곡",
+        "version": "2026"
+      },
+      "title": "기본 연습",
+      "scoreSchemaVersion": 4,
+      "url": "https://scores.example/team/scores/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

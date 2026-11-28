@@ -1,0 +1,64 @@
+{
+  "catalogVersion": 2,
+  "publisher": {
+    "name": "연습 팀"
+  },
+  "entries": [
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "collection": {
+        "repertoire": "연습곡",
+        "version": "2026"
+      },
+      "title": "원본 사진",
+      "scoreSchemaVersion": 1,
+      "url": "https://scores.example/team/sources/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.png",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "kind": "source"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "collection": {
+        "repertoire": "연습곡",
+        "version": "2026"
+      },
+      "title": "새 기능 곡",
+      "scoreSchemaVersion": 4,
+      "url": "https://scores.example/team/scores/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceEntryIDs": [
+        "00000000-0000-4000-8000-000000000002"
+      ],
+      "updatedAt": "2026-11-27",
+      "variants": [
+        {
+          "requires": [
+            "notation-v1",
+            "future-feature-v1"
+          ],
+          "url": "https://scores.example/team/scores/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.json",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "scoreSchemaVersion": 4,
+          "features": [
+            {
+              "id": "future-feature-v1",
+              "label": {
+                "ko": "미래 기능",
+                "en": "Future feature"
+              }
+            }
+          ]
+        },
+        {
+          "requires": [
+            "notation-v1",
+            "circle-x-notehead-v1"
+          ],
+          "url": "https://scores.example/team/scores/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.json",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "scoreSchemaVersion": 4
+        }
+      ]
+    }
+  ]
+}

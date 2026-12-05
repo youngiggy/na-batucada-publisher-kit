@@ -2,7 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile, readdir} from 'node:fs/promises';
 import {join} from 'node:path';
-import {checkFile, checkScoreText, checkCatalogText, parseJSON, resolveExtension, secondsAt, suggestedKey} from './validate.mjs';
+import {checkFile, checkScoreText, checkCatalogText, parseJSON, resolveExtension, resolveTechnique, secondsAt, suggestedKey} from './validate.mjs';
+import {validate} from './schema-lite.mjs';
 
 // 의미 검사기(validate.mjs)가 앱과 같은 판정을 내는지 본다. 적합성 묶음은 키트 안 사본(spec/conformance, 2026-11-28부터
 // 공개 키트에도 있다 — 앱 저장소 tools/kit-spec/sync.py가 정본과 같게 유지)을 쓴다. 앱 저장소 안에서만 있는 공유 fixture는
@@ -35,6 +36,45 @@ test('대체 재생: id를 알면 id, 모르면 fallback의 아는 첫 값, 그�
   assert.deepEqual(resolveExtension('cross', {head: {id: 'x', fallback: 'circleX'}}, 'head'), {value: 'cross', simplified: false});
 });
 
+test('주법별 소리: 파트 소리에 맞는 주법만 고르고, 모양이 틀리면 단순화로 세지 않는다', () => {
+  const resolve = (sound, technique, expression = {}) => resolveTechnique(sound, {...expression, ext: {technique}});
+  for (const [sound, id] of [['repique', 'rimshot'], ['caixa', 'rimshot'], ['marcacao', 'muted'], ['fundo', 'muted'], ['timbau', 'slap']]) {
+    assert.deepEqual(resolve(sound, {id}), {value: id, simplified: false});
+  }
+  assert.deepEqual(resolve('fundo', {id: 'muted'}, {surdoTechnique: 'muffle'}), {value: 'muted', simplified: false});
+  assert.deepEqual(resolve('timbau', {id: 'rimshot', fallback: ['unknown', 'muted', 'slap']}), {value: 'slap', simplified: true});
+  assert.deepEqual(resolve('caixa', {id: 'Rimshot'}), {value: null, simplified: true});
+  assert.deepEqual(resolve('agogo', {id: 'rimshot'}), {value: null, simplified: true});
+  assert.deepEqual(resolve('caixa', {id: 'rimshot'}, {roll: 'buzz'}), {value: null, simplified: true});
+  for (const request of ['rimshot', {id: ''}, {id: 1}, {id: 'rimshot', fallback: null}, {id: 'rimshot', fallback: [1]}]) {
+    assert.deepEqual(resolve('caixa', request), {value: null, simplified: false});
+  }
+});
+
+test('주법별 소리: 가져오기를 허용하고 잘 구성된 요청이 단순화될 때만 경고한다', async () => {
+  const path = join(conformance, 'v2/accept/technique-sounds.json');
+  const score = JSON.parse(await readFile(path, 'utf8'));
+  const schema = JSON.parse(await readFile(new URL('../schema/score.schema.json', import.meta.url), 'utf8'));
+  assert.deepEqual(validate(schema, score), []);
+  const result = await checkFile(path);
+  assert.equal(result.accepted, true);
+  assert.deepEqual(result.warnings.map(w => [w.code, w.where]), [
+    ['techniqueSimplified', 'Caixa 파트 1마디(2번째 음표, beat 1)'],
+    ['techniqueSimplified', 'Caixa 파트 1마디(4번째 음표, beat 3)']
+  ]);
+  assert.match(result.warnings[0].message, /"rimshot" 주법/);
+  assert.match(result.warnings[1].message, /기본 버즈/);
+
+  score.tracks[2].notes[0].expression.ext.technique = {id: 'rimshot'};
+  const inapplicable = await checkScoreText(JSON.stringify(score));
+  assert.equal(inapplicable.accepted, true);
+  assert.equal(inapplicable.warnings[2].code, 'techniqueSimplified');
+  assert.match(inapplicable.warnings[2].message, /timbau.*기본 타격/);
+
+  score.requiredFeatures = ['technique-sounds-v1'];
+  assert.deepEqual(codes(await checkScoreText(JSON.stringify(score))), ['featureUnknown']);
+});
+
 test('정밀도: 기보가 있으면 beat는 기보 onset과 0.000001 안이어야 하고, 같은 위치 판정은 정확히 같은 수다', async () => {
   const score = (beats, extra = {}) => JSON.stringify({id: '00000000-0000-0000-0000-000000000000', title: 't', bpm: 100, beatsPerBar: 4, barCount: 2,
     tracks: [{id: '00000000-0000-0000-0000-000000000001', name: 'Caixa', sound: 'caixa',
@@ -48,6 +88,11 @@ test('적합성 묶음: accept/는 받고 reject/는 rule 코드로 거절하며
   assert.ok(await exists(conformance), 'spec/conformance 사본이 없음 — 앱 저장소에서 tools/kit-spec/sync.py를 돌리세요');
   for (const folder of ['v1', 'v2', 'v3', 'v4', 'catalog']) {
     const expected = JSON.parse(await readFile(join(conformance, folder, 'expected.json'), 'utf8'));
+    for (const verdict of ['accept', 'reject']) {
+      const files = await readdir(join(conformance, folder, verdict));
+      assert.deepEqual(expected.cases.filter(c => c.file.startsWith(`${verdict}/`)).map(c => c.file).sort(),
+        files.map(file => `${verdict}/${file}`).sort(), `${folder}/${verdict} 사례 목록`);
+    }
     for (const testCase of expected.cases) {
       const label = `${folder}/${testCase.file}`;
       const result = await checkFile(join(conformance, folder, testCase.file));
@@ -79,7 +124,7 @@ test('적합성 묶음: accept/는 받고 reject/는 rule 코드로 거절하며
         const notes = [...track.notes].sort((a, b) => a.beat - b.beat || a.index - b.index);
         assert.deepEqual(notes.map(note => {
           const head = resolveExtension(note.expression?.head, note.expression?.ext, 'head');
-          simplified ||= head.simplified;
+          simplified ||= head.simplified || resolveTechnique(sound.value, note.expression).simplified;
           return {id: note.id.toUpperCase(), quarter: note.beat, seconds: round6(secondsAt(score, timeline, note.beat)), isAccent: note.isAccent,
             velocity: note.velocity, head: note.expression?.head ?? null, effectiveHead: head.value};
         }), want.notes.map(({frame24k, ...rest}) => rest), `${label} ${track.part} 음표`);

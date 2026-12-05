@@ -244,21 +244,38 @@ export function secondsAt(score, line, beat) {
   return bar.startSeconds + (beat - bar.startBeat) * 60 / bar.bpm;
 }
 
-// ---------------------------------------------------------------- 대체 재생(ext.sound·expression.ext.head)
+// ---------------------------------------------------------------- 대체 재생(ext.sound·expression.ext.head·expression.ext.technique)
+const TECHNIQUES_BY_SOUND = new Map([
+  ['repique', ['rimshot']],
+  ['caixa', ['rimshot']],
+  ['marcacao', ['muted']],
+  ['fundo', ['muted']],
+  ['timbau', ['slap']]
+]);
+
 function extensionRequest(ext, key) {
   const raw = ext?.[key];
   if (!raw || typeof raw !== 'object' || Array.isArray(raw) || typeof raw.id !== 'string' || raw.id === '') return null;
-  if (raw.fallback === undefined || raw.fallback === null) return {id: raw.id, fallback: []};
+  if (raw.fallback === undefined || (key !== 'technique' && raw.fallback === null)) return {id: raw.id, fallback: []};
   if (!Array.isArray(raw.fallback) || !raw.fallback.every(item => typeof item === 'string')) return null;
   return {id: raw.id, fallback: raw.fallback};
 }
 export function resolveExtension(base, ext, key) {
   const known = key === 'sound' ? [...SOUNDS, ...EXTENSION_SOUNDS] : [...HEADS, ...EXTENSION_HEADS];
-  const request = extensionRequest(ext, key);
+  return resolveRequest(base, extensionRequest(ext, key), known);
+}
+
+function resolveRequest(base, request, known) {
   if (!request) return {value: base ?? null, simplified: false};
   if (known.includes(request.id)) return {value: request.id, simplified: false};
   const usable = request.fallback.find(item => known.includes(item));
   return {value: usable ?? base ?? null, simplified: true};
+}
+
+export function resolveTechnique(sound, expression) {
+  const request = extensionRequest(expression?.ext, 'technique');
+  const known = expression?.roll === 'buzz' ? [] : TECHNIQUES_BY_SOUND.get(sound) ?? [];
+  return resolveRequest(null, request, known);
 }
 
 // ---------------------------------------------------------------- 위치 이름(앱 진단 줄과 같은 모양)
@@ -613,6 +630,7 @@ export async function checkScoreText(text) {
     const counts = new Map();
     for (const note of track.notes) counts.set(note.beat + 0, (counts.get(note.beat + 0) ?? 0) + 1);
     const reported = new Set();
+    const sound = resolveExtension(track.sound, track.ext, 'sound').value;
     for (const note of track.notes) {
       const where = location(track, note);
       if (!(note.beat >= 0 && note.beat < totalBeats)) {
@@ -627,6 +645,13 @@ export async function checkScoreText(text) {
       }
       const expression = note.expression;
       if (!expression) continue;
+      const technique = resolveTechnique(sound, expression);
+      if (technique.simplified) {
+        const requested = JSON.stringify(expression.ext.technique.id);
+        const replacement = technique.value ? `"${technique.value}" 주법으로`
+          : expression.roll === 'buzz' ? '기본 버즈로' : '기본 타격으로';
+        report.warn('techniqueSimplified', where, `${sound} 소리에서 요청한 ${requested} 주법 대신 ${replacement} 재생해요.`);
+      }
       if (expression.sourceMark !== undefined && graphemeCount(expression.sourceMark) > 120) report.fail('sourceMark', where, 'sourceMark는 120자 이하여야 해요.');
       const length = expression.durationBeats;
       if (length !== undefined && !(length >= 1 / 64 && length <= totalBeats && note.beat + length <= totalBeats + TOLERANCE)) {

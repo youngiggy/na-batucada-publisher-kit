@@ -7,7 +7,7 @@
 | 폴더 | 담긴 것 |
 |---|---|
 | `v1/` | formatVersion 1: 타격 위치·세기·강세, `formatVersion` 없는 옛 파일, 모르는 칸·`ext` 무시 |
-| `v2/` | formatVersion 2: `expression`·`notatedMeter`(6/8), AI 지시문 완성 예, `ext.sound` 대체 재생 |
+| `v2/` | formatVersion 2: `expression`·`notatedMeter`(6/8), AI 지시문 완성 예, `ext.sound`·`expression.ext.technique` 대체 재생 |
 | `v3/` | formatVersion 3: `timingSections`(4/4 → 2/4 → 12/8, 템포 변화) |
 | `v4/` | formatVersion 4: 명시 기보(쉼표·붙임줄·셋잇단), 원형 X, 아고고, 인쇄 반복, `expression.ext.head` 대체 |
 | `catalog/` | 목록 `catalog.json`: catalogVersion 1·2, 원본 항목, `variants` 고르기 |
@@ -46,6 +46,8 @@
 새 사례를 더하거나 예제가 바뀌면 앱 저장소에서 `make conformance-update`(입력 파일을 다시 만들고 `expect`를 앱 결과로 씀) 후 diff를 검토한다. 검사는 `make conformance-check`: 앱 코드(iOS 공유 계약 검사기)·Swift 검증기·키트의 Node 검사기가 모두 이 묶음과 같은지 본다. Android 앱 코드는 `make android-core-test`가 본다. 입력 파일은 공개 예제(`docs/formats/score-*.json`)와 앱 가져오기 진단 fixture를 복사하거나 한 곳만 바꿔 `shared/tools/make_conformance_samples.py`가 만든다.
 
 ## 한계
+
+- [주법별 소리 사례](v2/accept/technique-sounds.json)는 가져오기와 기존 대체 재생을 확인한다. `expected.json`은 음표별 주법이나 음향을 기록하지 않는다. 키트의 검사기 테스트가 주법 선택과 단순화 경고를 별도로 확인한다.
 
 - 해석 결과는 iOS 앱 코드로 계산했다. Android 공유 계약 테스트(`SharedContractTest.conformanceSuiteMatchesIos`, `make android-core-test`)도 이 묶음을 직접 읽어 판정·진단 코드·해석 결과(형식 버전·기능·마디·음표의 박/초/24k 표본 위치·실제 소리·머리·단순화됨·모르는 칸 경고)와 목록의 호환·고른 판을 대조한다(2026-11-27). 다른 것은 오류 문구(`appMessage`) 일부뿐이고 테스트가 사유와 함께 KNOWN으로 출력한다.
 - 인쇄 반복(`v4/accept/printed-repeat.json`)의 방문 연결은 손으로 만들기 어렵다. 반복 파일을 만드는 구현은 앱 저장소의 반복 컴파일러를 쓴다.

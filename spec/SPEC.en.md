@@ -1,7 +1,7 @@
 # Na Batucada Score File Specification (formatVersion 1–4, catalogVersion 1–2)
 
 > English translation of `SPEC.md` (Korean). The Korean text is normative; if they differ, the Korean wins. If this translation falls behind the Korean text, a notice appears at the top.
-> Translation date: 2026-11-28.
+> Translation date: 2026-11-29.
 
 This is the normative specification of the **score JSON files** read by Na Batucada (a rhythm practice app for iPhone and Android) and of the team repository's **download catalog (`catalog.json`)**. It is written so that a developer or AI agent who has never seen this repository can implement a program that reads these files (reader) or one that creates them (writer) from this document alone.
 
@@ -87,10 +87,10 @@ New information is classified by asking: "If an old app does not know this and i
 | Class | Meaning | Where it goes | Old app |
 |---|---|---|---|
 | A Ignorable | Only display or notes change | `ext` | Ignores it and plays normally |
-| B Substitutable | Playing a similar value instead still works for practice (new sound, new notehead) | Fallback value in the old field + new value in `ext` | Plays the fallback value |
+| B Substitutable | Playing a similar value instead still works for practice (new sound, new notehead, technique sound) | Fallback from the old field or default hit + new value in `ext` | Plays the fallback value |
 | C Required | Timing or positions are wrong if not understood | `requiredFeatures` | Rejects + update message |
 
-All 7 existing features are handled as C. The only field defined as class A is the rights notice `ext.attribution` (8.6). `ext` rules are in chapter 8.
+The 7 features in 3.2 are class C. `technique-sounds-v1` (8.3.1) is class B. The only field defined as class A is the rights notice `ext.attribution` (8.6). `ext` rules are in chapter 8.
 
 ### 3.4 Catalog version
 
@@ -164,7 +164,7 @@ Write only what is written in the source (MUST NOT guess). A missing field means
 | `isGhost` | boolean | Ghost note (soft note in parentheses) |
 | `sourceMark` | string | 120 characters or fewer. Description of a printed symbol whose meaning is unknown (do not invent a meaning) |
 | `surdoTechnique` | string | `harmonics` (emphasize overtones)·`muffle` (emphasize the fundamental); surdo technique |
-| `ext` | object | Chapter 8 (`expression.ext.head`) |
+| `ext` | object | `expression.ext.head` (8.3) and `expression.ext.technique` (8.3.1) |
 
 Every field is read from iOS 1.0.0 (only `ext` from the release after 1.0.2). An unknown enum value (e.g. a new `head`) makes released apps **fail to read the file**, so they reject it. New values are added only by the chapter 8 method.
 
@@ -218,7 +218,7 @@ The `expected.json` of the [conformance suite](conformance/README.md) records th
 3. **Where the sound is placed**: the app rounds the seconds above to a 24,000 Hz sample position **once** (0.5 rounds away from zero) and places the sound there (`frame24k`). It does not round repeatedly while accumulating beats.
 4. **Note order**: notes are played in `beat` order regardless of file order.
 5. **Velocity and accent**: `velocity`·`isAccent` from 4.3.
-6. **Actual sound and notehead**: the values determined by the fallback rules in 8.3 (`effectiveSound`·`effectiveHead`). If any fallback was applied, the whole score is 「단순화됨」 (Simplified) (`simplified`), and the app notifies the user in one line before playback.
+6. **Actual sound, notehead, and technique.** Resolve the sound and notehead (`effectiveSound` and `effectiveHead`) using 8.3, then resolve the technique for that sound using 8.3.1. If any request was simplified, the whole score is 「단순화됨」 (Simplified) (`simplified`), and the app notifies the user in one line before playback.
 7. **Notation**: display only. Not used for sound, hit judgment, or position computation.
 8. **Judgment suspended**: for a part containing even one note with `head: doubleHead` or `auxiliary`, the app does not perform hit judgment for that part (it still plays the sound).
 
@@ -304,6 +304,40 @@ Top-level `ext.features = [{"id": "<기능 id>", "label": {"ko": "…", "en": "�
 - Feature declarations (3.2) apply **only to the stored old fields**. A `caixa` part that requests agogô via `ext.sound` does not declare `agogo-sound-v1`. The reader makes a playback copy with the values chosen by fallback and does not change the stored file (MUST NOT).
 - If the user picks that value directly in the editor, the app removes that request from `ext`.
 
+#### 8.3.1 Technique sounds (`expression.ext.technique`, `technique-sounds-v1`)
+
+`tracks[].notes[].expression.ext.technique` has the same shape as `ext.sound` and `ext.head`. The `id` is a nonempty string, and `fallback` is an optional list of strings. Using `expression` requires a minimum `formatVersion` of 2.
+
+```json
+{"expression": {"ext": {"technique": {"id": "rimshot", "fallback": ["slap"]}}}}
+```
+
+| id | Applicable part sound (after resolving `ext.sound`) | Meaning |
+|---|---|---|
+| `rimshot` | `repique`, `caixa` | The stick hits the drumhead and rim at the same time |
+| `muted` | `marcacao`, `fundo` | Strike the head while pressing it with a hand (abafado). `surdoTechnique: "muffle"` is a separate technique that emphasizes the fundamental |
+| `slap` | `timbau` | Palm slap (tapa) |
+
+Values are case-sensitive. This version defines no technique sounds for `agogo`. Use `staffPosition` to select the high or low bell.
+
+The reader first determines the part's effective sound. It uses `id` if it knows the value and the technique applies to that sound. Otherwise, it checks `fallback` in order and uses the first value that meets both conditions. If none applies, it plays the default hit. The reader treats the entire request as absent if it is not an object, if `id` is empty or is not a string, or if `fallback` is present and is not a list of strings. In these cases it accepts the score and does not count the request as simplification.
+
+- A well-formed request is 「단순화됨」 (Simplified) if the technique used differs from the requested `id`. Count it in the existing library indicator and one-line notice after opening.
+- If the same note has `roll: "buzz"`, play the default buzz and count any well-formed technique request as simplification.
+- If the effective technique is `muted`, ignore `surdoTechnique` on that note. This alone does not count as simplification. Apply `isGhost`, `velocity`, and `isAccent` to the technique sound in the usual way.
+- Apply the resolved values only to the playback copy. Do not change the stored file (MUST NOT).
+
+The app transforms the default timbre in each palette (recording comparison, synthesized percussion, and low piano) and limits the peaks. For `rimshot`, it adds a short high-frequency click that is identical for the same input and starts at the same sample as the default hit. For `muted`, it applies a fast decay. For `slap`, it uses decay and high-frequency content to make the hit shorter and brighter than the default timbau sound. No new technique recordings or downloads are needed. Both apps use the same formulas and Float operation order.
+
+- Writers do not put `technique-sounds-v1` in `requiredFeatures` (MUST NOT). Include the entry below in top-level `ext.features` (SHOULD).
+- Editors offer only techniques applicable to the part sound (MUST). When a technique is selected, write it without `fallback`, for example `{"id": "rimshot"}`, and add the top-level feature entry if absent. When resetting to the default hit, remove only `expression.ext.technique` and drop an empty `ext`. Preserve other extension data. If no notes with a technique remain, also remove the top-level feature entry.
+
+```json
+{"ext": {"features": [{"id": "technique-sounds-v1", "label": {"ko": "주법별 소리", "en": "Technique sounds"}}]}}
+```
+
+Support starts with the iOS release after 1.0.2 and Android releases that implement this feature. iOS 1.0.0 and 1.0.2 and Android releases without support still open the file. They ignore `ext` and play the default hit, with existing rolls and surdo techniques played by the old rules. List the score in the catalog after the supporting apps are released (8.5, item 4).
+
 ### 8.4 A reader that meets an unknown version or feature
 
 - For an unknown `formatVersion`, an unknown `requiredFeatures` id, or an unknown envelope `format`, **reject and tell the user that "an app update is required"** (MUST). Do not silently play only part of it.
@@ -315,7 +349,7 @@ Top-level `ext.features = [{"id": "<기능 id>", "label": {"ko": "…", "en": "�
 1. Do not change the meaning of existing fields. Do not reuse enum values or feature ids with a different meaning (if the meaning changes, use `-v2`).
 2. Consider new information starting from the weakest class, in the order A → B → C.
 3. Do not ship a substitutable-class feature without a fallback value and a backward-compatible edition.
-4. List a new-feature score in the catalog only after an app that reads that feature has been distributed.
+4. List a new-feature score in the catalog only after an app that reads that feature has been distributed. This includes technique sounds.
 5. Raise `formatVersion` only when the whole structure changes.
 
 ### 8.6 `ext.attribution` — rights notice (2026-11-28)
@@ -389,7 +423,7 @@ Reader:
 - [ ] Check all required fields, types, and ranges (chapter 4) and the semantic rules in 7.2. For file import, also check 7.3.
 - [ ] Ignore unknown fields (reporting them is even better), and preserve `ext`. Do not reject even if `ext` is not `{ }`.
 - [ ] Compute the bar map and seconds as in chapter 5 (each section with its own bpm; round the sample position only once).
-- [ ] Determine sound and notehead by the fallback rules in 8.3 and report 「단순화됨」 (Simplified). Do not change the stored file.
+- [ ] Resolve sound and notehead using 8.3 and technique using 8.3.1, and report 「단순화됨」 (Simplified). Do not change the stored file.
 - [ ] Notation is display only; sound and hit judgment use `tracks[].notes`.
 - [ ] Compare same positions exactly, and use the 0.000001 tolerance only in the three places in chapter 6.
 - [ ] Catalog: HTTPS, reject redirects, hash check, same-origin key, `variants` selection.
@@ -400,6 +434,7 @@ Writer:
 - [ ] Write `formatVersion`, at least the minimum version matching the fields used.
 - [ ] Use only the field names in this document. New information goes only in `ext`.
 - [ ] Match feature declarations and use in both directions (3.2, 7.4). Do not list the same feature twice.
+- [ ] Write techniques that apply to the part’s effective sound and include the name in top-level `ext.features` (8.3.1).
 - [ ] All IDs are UUIDs, and note ids are all distinct across the whole score.
 - [ ] No duplicate `beat` within one part. Triplets use 6 or more decimal places (mandatory if notation is present).
 - [ ] Rolls have `durationBeats` and do not extend past the next note.
@@ -409,7 +444,7 @@ Writer:
 
 ## 11. When giving this to an AI agent
 
-- **What to paste**: this whole document (or at least chapters 2, 3, 4, 6, 7), 1–2 accept examples of the target format version (small ones such as `conformance/v2/accept/ai-example.json`), and 1–2 reject examples with their `rule`. When asking for notation (v4), also give 4.7 and `conformance/v4/accept/basic.json`.
+- **What to paste**: this whole document (or at least chapters 2, 3, 4, 6, 7), 1–2 accept examples of the target format version (small ones such as `conformance/v2/accept/ai-example.json`), and 1–2 reject examples with their `rule`. When asking for notation (v4), also give 4.7 and `conformance/v4/accept/basic.json`. For technique sounds, also give 8.3.1 and the [technique sounds case](conformance/v2/accept/technique-sounds.json). This case contains test values for fallback and ignored requests. In a real score, write only techniques supported by the source.
 - **What to instruct**: "Use only the field names in this spec", "Do not omit notes", "Do not invent what you do not know; write it in reviewNote", "Triplets use 6 decimal places", "Match feature declarations and use", "Before answering, check the Writer checklist in chapter 10 item by item".
 - **What to have it check itself**: if the agent can run commands, have it run `node tools/validate.mjs <파일>` (`<파일>` = file; in the kit folder) and fix things until `[통과]` (pass) appears. If it cannot run commands, a human puts the resulting JSON into the checker and returns the reason lines (`… [beatRange]`) to the agent verbatim. Reason lines contain the part, bar, and rule code, so they can be fixed directly.
 - **To check that interpretation is also correct**: give an accept case of the same format version, ask it to "compute the seconds of each note as in chapter 5", and compare with `seconds` in `expected.json`.
@@ -425,6 +460,7 @@ Writer:
 
 | Date | What changed |
 |---|---|
+| 2026-11-29 | Added 8.3.1 for technique sounds (`technique-sounds-v1`, substitutable class). Added a case to conformance suite v2 and the release compatibility table |
 | 2026-11-28 | Added 8.6 `ext.attribution` (rights notice, ignorable class): fields, `license` values, malformed fields are discarded rather than rejected, not proof of permission. Two cases added to conformance suite v2, probe added to the compatibility table |
 | 2026-11-27 | 7.4: consistency between the `notation-v1` declaration and `notation` is a writer rule, and readers (both apps) accept without checking (Android grid import aligned to released iOS). Two cases added to the conformance suite |
 | 2026-11-27 | Clarified the places the models were unsure about in the AI comprehension test (chapter 14 below): printed tempo marking, `note-expression-v1` declaration, touching rolls, notation `meter` shape and rest fields, `ext` and `formatVersion`, `ext.features` name labels, `fallback` and old field values |

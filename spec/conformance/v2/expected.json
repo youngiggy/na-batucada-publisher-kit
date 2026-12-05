@@ -932,6 +932,121 @@
     },
     {
       "expect" : {
+        "accepted" : true,
+        "barCount" : 1,
+        "bars" : [
+          {
+            "bpm" : 120,
+            "index" : 0,
+            "meter" : "4/4",
+            "quarters" : 4,
+            "startQuarter" : 0,
+            "startSeconds" : 0
+          }
+        ],
+        "durationSeconds" : 2,
+        "formatVersion" : 2,
+        "requiredFeatures" : [
+
+        ],
+        "simplified" : true,
+        "totalQuarters" : 4,
+        "tracks" : [
+          {
+            "effectiveSound" : "caixa",
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "name" : "Caixa",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000001",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 12000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000002",
+                "isAccent" : false,
+                "quarter" : 1,
+                "seconds" : 0.5,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 24000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000003",
+                "isAccent" : false,
+                "quarter" : 2,
+                "seconds" : 1,
+                "velocity" : 0.75
+              },
+              {
+                "effectiveHead" : null,
+                "frame24k" : 36000,
+                "head" : null,
+                "id" : "00000000-0000-0000-0001-000000000004",
+                "isAccent" : false,
+                "quarter" : 3,
+                "seconds" : 1.5,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          },
+          {
+            "effectiveSound" : "marcacao",
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "name" : "Marcação",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0002-000000000001",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "marcacao"
+          },
+          {
+            "effectiveSound" : "timbau",
+            "id" : "00000000-0000-0000-0000-000000000003",
+            "name" : "Timbau",
+            "notes" : [
+              {
+                "effectiveHead" : null,
+                "frame24k" : 0,
+                "head" : null,
+                "id" : "00000000-0000-0000-0003-000000000001",
+                "isAccent" : false,
+                "quarter" : 0,
+                "seconds" : 0,
+                "velocity" : 0.75
+              }
+            ],
+            "sound" : "caixa"
+          }
+        ],
+        "warnings" : [
+
+        ]
+      },
+      "file" : "accept/technique-sounds.json",
+      "name" : "accept/technique-sounds",
+      "why" : "주법별 소리(SPEC 8.3.1): 맞는 주법·fallback·모양 틀림(무시)·buzz와 함께(단순화)·muted가 surdoTechnique보다 우선·ext.sound로 정한 소리 기준"
+    },
+    {
+      "expect" : {
         "accepted" : false,
         "appCodes" : [
           "meterMismatch"

@@ -229,7 +229,7 @@
         },
         "ext": {
           "type": "object",
-          "description": "Extension data for newer apps. Older apps ignore it; newer apps keep it unchanged on save and export. Put new information only here, with a fallback in the existing fields."
+          "description": "Extension data for newer apps. Older apps ignore it; newer apps keep it unchanged on save and export. Keep this object open to extension values. For a note technique (SPEC 8.3.1), technique is an object with a nonempty string id and optional fallback array of strings. Supported ids are rimshot (repique or caixa), muted (marcacao or fundo), and slap (timbau), matched against the effective part sound. Readers treat malformed requests as absent and accept unknown or inapplicable ids with fallback or a default hit."
         }
       },
       "required": [],

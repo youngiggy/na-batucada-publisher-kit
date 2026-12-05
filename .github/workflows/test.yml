@@ -1,4 +1,4 @@
-# 이 묶음만으로 시험이 도는지 Node 20·22·24에서 확인한다(package.json의 engines: >=20).
+# 이 묶음만으로 시험이 도는지 Node 24·26(지원 중인 LTS 중 24 이상 전부)에서 확인한다(package.json의 engines: >=24, 2026-12-05 결정).
 # 설치할 패키지가 없으므로 npm install 없이 돈다. 번호 잠금 서버 배포(wrangler)는 시험하지 않는다.
 name: test
 on:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ['20', '22', '24']
+        node: ['24', '26']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

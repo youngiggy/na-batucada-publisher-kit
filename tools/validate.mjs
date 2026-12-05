@@ -5,7 +5,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {validate as schemaValidate, graphemeCount} from './schema-lite.mjs';
 import {readAttribution} from './rights.mjs';
 
-// 악보 파일(formatVersion 1–4)과 목록(catalog.json, catalogVersion 1–2)의 의미 검사기. 설치할 것이 없다(Node 20+).
+// 악보 파일(formatVersion 1–4)과 목록(catalog.json, catalogVersion 1–2)의 의미 검사기. 설치할 것이 없다(Node 24+).
 // 앱의 「악보 JSON 가져오기」와 같은 판정(받음/거절)을 내는 것이 목표이고, 거절 이유를 사람이 읽는 한국어 줄로 보인다.
 // 규칙의 정본은 스펙 문서(SPEC.md, 앱 저장소 docs/formats/)이고, 규칙 코드(beatRange 등)는 그 문서의 검증 규칙 표와 같다.
 //

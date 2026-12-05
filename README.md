@@ -60,7 +60,7 @@
 
 ## 준비물
 
-- **Node.js 20 이상**(`node --version`으로 확인). 개발 경험이 없어도 이 묶음의 명령은 복사해서 쓸 수 있습니다.
+- **Node.js 24 이상**(`node --version`으로 확인). 개발 경험이 없어도 이 묶음의 명령은 복사해서 쓸 수 있습니다.
 - 앱의 공유 아이콘 → 「파일로 내보내기」로 만든 **악보 파일(`.json`)** 들. 앱에서 확인·수정을 마친 악보를 쓰세요.
 - (원하면) 원본 악보 **사진·PDF**. 팀원 폰에서 「원본 악보」로 보입니다.
 - 번호 잠금일 때만: Cloudflare 계정, `npm install`(이 폴더에서 한 번).
@@ -217,7 +217,7 @@ node tools/validate.mjs --json my-team/곡.json    # 기계가 읽는 결과
 
 **Copyright notice and rights gate.** Every build first prints a copyright notice. `release.json` must say `"visibility": "public" | "locked"` and `"rightsAcknowledged": true` at the top level, or the build stops without writing anything. Only publish scores and source images you have the right to distribute; never put other people's scores or photos in a public library; public files cannot be fully taken back; SHA-256 hashes prove integrity, not permission. Rights holders can be recorded in a score's `ext.attribution` or in `release.json` `attribution` defaults per collection, score and source (fields `composer`, `arranger`, `source`, `copyright`, `license`, `url`, `note`; per-item beats the score file beats the collection, field by field). The defaults feed the printed rights summary and the gate only — they are never written into score bytes. A public build stops if any score or source lacks an open license (`CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-NC-4.0`, `permission-granted`); a locked build only warns about missing licenses. `init.mjs` drafts `"visibility": "locked"`, `"rightsAcknowledged": false` with empty attribution placeholders. Attribution names rights holders; it does not prove permission.
 
-**Needs.** Node.js 20+. A Cloudflare account only for the locked mode. No packages are needed to build or verify.
+**Needs.** Node.js 24+. A Cloudflare account only for the locked mode. No packages are needed to build or verify.
 
 **Steps.** Put score JSON files exported from the app (and optional original photos/PDFs) in a folder → `node tools/init.mjs <folder>` → edit `release.json` (confirm rights, set `visibility` and `rightsAcknowledged`, fill `attribution`) → `node tools/build.mjs <folder>/release.json https://FINAL-ADDRESS/ output` → upload `output/` → `node tools/check-live.mjs https://FINAL-ADDRESS/catalog.json`.
 

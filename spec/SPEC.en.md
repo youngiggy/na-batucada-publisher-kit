@@ -418,7 +418,7 @@ Writer:
 ## 12. Conformance suite and checking tools
 
 - **Conformance suite** [conformance/](conformance/README.md): for each of `v1/`–`v4/` and `catalog/`, `accept/`·`reject/` files and `expected.json` (rejection `rule`, interpretation results computed by the app). An implementation that matches this suite reads that format version the same way as the app. Both the iOS and Android app code are tested with this suite.
-- **Node semantic checker** (`tools/validate.mjs` in the team repository's tool bundle `catalog kit`; nothing to install; Node 20+): judges score and catalog files the same way as the app's file import and shows rejection reasons as `파트·마디: 규칙 [코드]` (part·bar: rule [code]) lines. `--json` produces machine-readable output. It does not check the expansion and visit links of printed repeats or the details of app-managed fields (4.6); it only warns.
+- **Node semantic checker** (`tools/validate.mjs` in the team repository's tool bundle `catalog kit`; nothing to install; Node 24+): judges score and catalog files the same way as the app's file import and shows rejection reasons as `파트·마디: 규칙 [코드]` (part·bar: rule [code]) lines. `--json` produces machine-readable output. It does not check the expansion and visit links of printed repeats or the details of app-managed fields (4.6); it only warns.
 - **Swift validator** (app repository): a judge built from the same source as the app (score files are judged as in file import). Built with `make catalog-json-validator` in the app repository, it emits one line `<파일>: <이유> [코드]` (`<file>: <reason> [code]`) per failing file. It also checks the expansion and visit links of printed repeats with the app code.
 
 ## 13. Change history

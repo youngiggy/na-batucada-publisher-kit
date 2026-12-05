@@ -1,0 +1,139 @@
+{
+  "formatVersion": 2,
+  "id": "00000000-0000-0000-0000-000000000000",
+  "title": "주법별 소리",
+  "bpm": 120,
+  "beatsPerBar": 4,
+  "barCount": 1,
+  "tracks": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "name": "Caixa",
+      "sound": "caixa",
+      "notes": [
+        {
+          "id": "00000000-0000-0000-0001-000000000001",
+          "beat": 0,
+          "velocity": 0.75,
+          "isAccent": false,
+          "expression": {
+            "ext": {
+              "technique": {
+                "id": "rimshot"
+              }
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000002",
+          "beat": 1,
+          "velocity": 0.75,
+          "isAccent": false,
+          "expression": {
+            "ext": {
+              "technique": {
+                "id": "future-technique",
+                "fallback": [
+                  "muted",
+                  "rimshot"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000003",
+          "beat": 2,
+          "velocity": 0.75,
+          "isAccent": false,
+          "expression": {
+            "ext": {
+              "technique": {
+                "id": "rimshot",
+                "fallback": "rimshot"
+              }
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-0000-0001-000000000004",
+          "beat": 3,
+          "velocity": 0.75,
+          "isAccent": false,
+          "expression": {
+            "roll": "buzz",
+            "durationBeats": 1,
+            "ext": {
+              "technique": {
+                "id": "rimshot"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "name": "Marcação",
+      "sound": "marcacao",
+      "notes": [
+        {
+          "id": "00000000-0000-0000-0002-000000000001",
+          "beat": 0,
+          "velocity": 0.75,
+          "isAccent": false,
+          "expression": {
+            "surdoTechnique": "muffle",
+            "ext": {
+              "technique": {
+                "id": "muted"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000003",
+      "name": "Timbau",
+      "sound": "caixa",
+      "notes": [
+        {
+          "id": "00000000-0000-0000-0003-000000000001",
+          "beat": 0,
+          "velocity": 0.75,
+          "isAccent": false,
+          "expression": {
+            "ext": {
+              "technique": {
+                "id": "slap"
+              }
+            }
+          }
+        }
+      ],
+      "ext": {
+        "sound": {
+          "id": "future-sound",
+          "fallback": [
+            "timbau"
+          ]
+        }
+      }
+    }
+  ],
+  "reviewNote": "",
+  "isReviewed": false,
+  "createdAt": 0,
+  "ext": {
+    "features": [
+      {
+        "id": "technique-sounds-v1",
+        "label": {
+          "ko": "주법별 소리",
+          "en": "Technique sounds"
+        }
+      }
+    ]
+  }
+}
